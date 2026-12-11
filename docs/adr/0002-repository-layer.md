@@ -1,6 +1,6 @@
 # 0002. Repository layer and container for future persistence
 Date: 2026-10-26
-Status: Accepted
+Status: Superseded by 0005
 
 ## Context
 We plan to add a database (characters, lessons, progress, accounts). We don't want the UI to know

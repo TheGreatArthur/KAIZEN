@@ -22,3 +22,5 @@ jobs:
         run: pnpm test:coverage
       - name: Build
         run: pnpm build
+      - name: End-to-end tests
+        run: pnpm exec playwright install --with-deps chromium && pnpm test:e2e

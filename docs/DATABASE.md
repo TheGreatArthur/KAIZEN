@@ -1,5 +1,7 @@
 # Future database schema
 
+> Note (Dec 2026): progress is now a single versioned document (`src/schemas/progress.ts`, ADR 0005). The schema below remains the target if accounts are added.
+
 v1 has no database: characters are static (`src/data/static`) and progress is stored in
 `localStorage` (`LocalProgressRepository`). This document describes the target relational schema
 (PostgreSQL / Supabase) and the migration strategy. The domain types in `src/domain` already
