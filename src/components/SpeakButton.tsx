@@ -2,15 +2,40 @@
 
 import { useJapaneseSpeech } from "@/lib/audio/speech";
 import { useProgress } from "@/stores/progressStore";
+import { SpeakerIcon } from "./icons";
 
-/** Reads Japanese text aloud when the device has a Japanese voice; renders nothing otherwise. */
-export function SpeakButton({ text, label = "Écouter", className = "" }: { text: string; label?: string; className?: string }) {
+/**
+ * Reads Japanese text aloud when the device has a Japanese voice; renders nothing otherwise.
+ * `compact` renders a round icon button for inline use.
+ */
+export function SpeakButton({
+  text,
+  label = "Écouter",
+  className = "",
+  compact = false,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+  compact?: boolean;
+}) {
   const progress = useProgress();
   const { available, speak } = useJapaneseSpeech(progress?.preferences.audio ?? true);
   if (!available) return null;
+  if (compact)
+    return (
+      <button
+        type="button"
+        onClick={() => speak(text)}
+        aria-label={`${label} : ${text}`}
+        className={`inline-flex size-8 items-center justify-center rounded-full text-accent transition hover:bg-accent-soft active:scale-90 ${className}`}
+      >
+        <SpeakerIcon size={18} />
+      </button>
+    );
   return (
     <button type="button" className={`btn text-sm ${className}`} onClick={() => speak(text)} aria-label={`${label} : ${text}`}>
-      <span aria-hidden>🔊</span> {label}
+      <SpeakerIcon size={18} /> {label}
     </button>
   );
 }
@@ -21,11 +46,5 @@ export function AudioNotice() {
   const enabled = progress?.preferences.audio ?? true;
   const { available } = useJapaneseSpeech(enabled);
   if (available || !progress) return null;
-  return (
-    <p className="text-xs text-muted">
-      {enabled
-        ? "Audio indisponible : aucune voix japonaise n'est installée sur cet appareil (réglages du système → synthèse vocale)."
-        : "Audio désactivé dans les paramètres."}
-    </p>
-  );
+  return <p className="text-xs text-faint">{enabled ? "Pas de voix japonaise sur cet appareil." : "Audio désactivé."}</p>;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { ArrowLeftIcon, ArrowRightIcon, PenIcon, TargetIcon } from "@/components/icons";
 import { AudioNotice } from "@/components/SpeakButton";
 import { getModule, neighbours } from "@/content";
 import { LessonSections } from "@/features/lessons/LessonSections";
@@ -18,42 +19,58 @@ export async function generateMetadata({ params }: PageProps<"/cours/[lessonId]"
 export default async function LessonPage({ params }: PageProps<"/cours/[lessonId]">) {
   const { lesson, exercises } = await moduleFrom(params);
   const { previous, next } = neighbours(lesson.id);
-  const heading = lesson.number === null ? lesson.title : `Leçon ${lesson.number} : ${lesson.title}`;
+  const eyebrow = lesson.number === null ? "Chapitre préliminaire" : `Leçon ${lesson.number}`;
 
   if (lesson.status === "missing") {
     return (
       <>
-        <PageHeader title={heading} back={{ href: "/cours", label: "← Cours" }} />
-        <p className="card p-4">
-          Cette leçon figure dans le sommaire du PDF (pages 4 à 6) mais ses pages ne sont pas présentes dans le fichier fourni. Seuls le titre et les notions
-          annoncées sont connus : {lesson.description} Aucun contenu n&apos;a été inventé.
-        </p>
+        <PageHeader eyebrow={eyebrow} title={lesson.title} japanese={lesson.japaneseTitle ?? undefined} back={{ href: "/cours", label: "Cours" }} />
+        <p className="card p-5 text-muted">Leçon annoncée au sommaire, absente du PDF fourni.</p>
       </>
     );
   }
 
   const practiceCount = exercises.filter((e) => e.usage !== "exam").length;
+  const actions = (
+    <div className="flex flex-wrap gap-2">
+      <Link href={`/cours/${lesson.id}/exercices`} className="btn-primary">
+        <PenIcon size={18} /> S&apos;entraîner <span className="opacity-75">· {practiceCount}</span>
+      </Link>
+      {lesson.examId && (
+        <Link href={`/cours/${lesson.id}/examen`} className="btn">
+          <TargetIcon size={18} /> Micro-examen
+        </Link>
+      )}
+    </div>
+  );
+
   return (
     <>
-      <PageHeader title={heading} subtitle={lesson.description} back={{ href: "/cours", label: "← Cours" }} />
-      {lesson.japaneseTitle && (
-        <p lang="ja" className="-mt-6 mb-6 font-jp text-xl">
-          {lesson.japaneseTitle}
-        </p>
-      )}
-      <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <PageHeader
+        eyebrow={eyebrow}
+        title={lesson.title}
+        japanese={lesson.japaneseTitle ?? undefined}
+        subtitle={lesson.description}
+        back={{ href: "/cours", label: "Cours" }}
+      />
+      <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+        {actions}
+        <span className="hidden h-6 w-px bg-line sm:block" aria-hidden />
         <LessonTracker lessonId={lesson.id} title={lesson.title} />
         <RomajiToggle />
-        <AudioNotice />
       </div>
+      <AudioNotice />
       {lesson.objectives.length > 0 && (
-        <section className="card mb-4 p-4" aria-labelledby="objectifs">
-          <h2 id="objectifs" className="mb-2 text-lg font-semibold">
+        <section className="card mb-4 p-5 sm:p-6" aria-labelledby="objectifs">
+          <h2 id="objectifs" className="eyebrow mb-3">
             Objectifs
           </h2>
-          <ul className="list-disc pl-5">
+          <ul className="flex flex-col gap-2">
             {lesson.objectives.map((o) => (
-              <li key={o}>{o}</li>
+              <li key={o} className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                {o}
+              </li>
             ))}
           </ul>
         </section>
@@ -61,26 +78,21 @@ export default async function LessonPage({ params }: PageProps<"/cours/[lessonId
       <RomajiScope>
         <LessonSections sections={lesson.sections} />
       </RomajiScope>
-      <nav aria-label="Suite de la leçon" className="mt-6 flex flex-wrap gap-2">
-        <Link href={`/cours/${lesson.id}/exercices`} className="btn-primary">
-          S&apos;entraîner ({practiceCount} exercices)
-        </Link>
-        {lesson.examId && (
-          <Link href={`/cours/${lesson.id}/examen`} className="btn">
-            Passer le micro-examen
-          </Link>
-        )}
-        {next && (
-          <Link href={`/cours/${next.id}`} className="btn">
-            Leçon suivante : {next.title}
-          </Link>
-        )}
-        {previous && (
-          <Link href={`/cours/${previous.id}`} className="btn">
-            ← {previous.title}
-          </Link>
-        )}
-      </nav>
+      <section className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-label="Suite">
+        {actions}
+        <nav aria-label="Leçons voisines" className="flex flex-wrap gap-2">
+          {previous && (
+            <Link href={`/cours/${previous.id}`} className="btn text-sm" title={previous.title}>
+              <ArrowLeftIcon size={17} /> Précédente
+            </Link>
+          )}
+          {next && (
+            <Link href={`/cours/${next.id}`} className="btn text-sm" title={next.title}>
+              Suivante <ArrowRightIcon size={17} />
+            </Link>
+          )}
+        </nav>
+      </section>
     </>
   );
 }

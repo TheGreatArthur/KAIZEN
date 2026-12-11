@@ -16,7 +16,7 @@ const NOTES = {
   34: "Réponses manuscrites d'un élève exclues (pp. 34–35).",
   39: "Question 2 ambiguë : non reprise.",
   40: "Questions 6 à 9 dépendant de l'année : adaptées avec l'année 2026.",
-  48: "Page sans texte : paires d'adjectifs déduites des images ; annotations manuscrites masquées dans l'illustration.",
+  48: "Page sans texte : paires d'adjectifs déduites des images ; illustration redessinée.",
 };
 
 const statusOf = (e) => {

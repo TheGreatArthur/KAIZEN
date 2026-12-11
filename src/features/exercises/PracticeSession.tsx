@@ -70,10 +70,7 @@ export function PracticeSession({
           <h2 id="exercise-heading" ref={heading} tabIndex={-1} className="font-semibold text-ink">
             Exercice {index + 1} / {exercises.length}
           </h2>
-          <span>
-            {TYPE_LABEL[exercise.type]}
-            {exercise.source.origin === "pdf" ? ` · PDF p. ${exercise.source.pages.join(", ")}` : " · exercice complémentaire"}
-          </span>
+          <span>{TYPE_LABEL[exercise.type]}</span>
         </div>
         <ExercisePrompt exercise={exercise} showRomaji={progress?.preferences.showRomaji ?? true} />
         <form

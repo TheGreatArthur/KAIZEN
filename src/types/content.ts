@@ -5,6 +5,8 @@ import type {
   examSchema,
   exerciseSchema,
   illustrationSchema,
+  sceneItemSchema,
+  sceneSchema,
   japaneseTextSchema,
   lessonModuleSchema,
   lessonSchema,
@@ -16,6 +18,8 @@ import type {
 export type SourceReference = z.infer<typeof sourceReferenceSchema>;
 export type JapaneseText = z.infer<typeof japaneseTextSchema>;
 export type Illustration = z.infer<typeof illustrationSchema>;
+export type Scene = z.infer<typeof sceneSchema>;
+export type SceneItem = z.infer<typeof sceneItemSchema>;
 export type LessonSection = z.infer<typeof lessonSectionSchema>;
 export type Vocabulary = z.infer<typeof vocabularySchema>;
 export type Concept = z.infer<typeof conceptSchema>;

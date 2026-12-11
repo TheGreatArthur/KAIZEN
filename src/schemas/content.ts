@@ -23,12 +23,61 @@ export const japaneseTextSchema = z.object({
   french: z.string().optional(),
 });
 
-export const illustrationSchema = z.object({
-  src: z.string().startsWith("/illustrations/"),
-  alt: z.string().min(1),
-  caption: z.string().optional(),
-  pages: z.array(z.number().int()).default([]),
+/** One tile of a scene: one to four drawings (keys of `src/content/drawings.json`) with optional labels. */
+export const sceneItemSchema = z.object({
+  drawings: z.array(z.string().min(1)).max(4),
+  /** Japanese label under the drawings. */
+  ja: z.string().optional(),
+  /** French label. */
+  fr: z.string().optional(),
+  /** Short tag: a price, a number, a name. */
+  tag: z.string().optional(),
+  /** Analog clock showing this time (H:MM) next to the drawings. */
+  clock: z
+    .string()
+    .regex(/^\d{1,2}:\d{2}$/)
+    .optional(),
+  /** Number shown in the corner (objects referred to by number in the exercises). */
+  n: z.number().int().optional(),
 });
+
+export const sceneSchema = z.discriminatedUnion("kind", [
+  /** Grid of illustrated tiles. `pairs` lays tiles out two by two, for contrasts. */
+  z.object({ kind: z.literal("tiles"), items: z.array(sceneItemSchema).min(1), layout: z.enum(["grid", "pairs", "row"]).default("grid") }),
+  /** Month calendar, weeks starting on Sunday as in the course. */
+  z.object({
+    kind: z.literal("calendar"),
+    title: z.string().min(1),
+    /** Weekday of the 1st, 0 = Sunday. */
+    firstWeekday: z.number().int().min(0).max(6),
+    days: z.number().int().min(28).max(31),
+    circled: z.array(z.number().int()).default([]),
+    /** Day labels: Japanese kanji (日 月 火…) or English abbreviations as in the PDF. */
+    labels: z.enum(["ja", "en"]).default("ja"),
+  }),
+  /** Japanese coins and notes. */
+  z.object({ kind: z.literal("money") }),
+  /** Two characters facing each other with speech bubbles. */
+  z.object({
+    kind: z.literal("conversation"),
+    left: z.object({ drawing: z.string(), says: z.string().optional(), name: z.string().optional() }),
+    right: z.object({ drawing: z.string(), says: z.string().optional(), name: z.string().optional() }),
+  }),
+]);
+
+/**
+ * Visual support. `scene` is drawn by the app from open-licence drawings; `src` points to a crop of the
+ * PDF, kept for the record (public/illustrations) and only displayed when no scene exists.
+ */
+export const illustrationSchema = z
+  .object({
+    src: z.string().startsWith("/illustrations/").optional(),
+    scene: sceneSchema.optional(),
+    alt: z.string().min(1),
+    caption: z.string().optional(),
+    pages: z.array(z.number().int()).default([]),
+  })
+  .refine((i) => i.src || i.scene, "une illustration a besoin d'une scène ou d'une image");
 
 const sectionBase = {
   id,

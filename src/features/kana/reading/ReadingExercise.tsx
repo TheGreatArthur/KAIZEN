@@ -130,7 +130,7 @@ export function ReadingExercise({ script }: { script: KanaScript }) {
         {mode === "words" && (
           <p className="mt-3 text-sm" aria-live="polite">
             {available.length === 0
-              ? "Aucun mot n'est composé uniquement des kana sélectionnés : ajoutez des colonnes."
+              ? "Aucun mot avec ces seuls kana. Ajoutez des colonnes."
               : `${available.length} mot${available.length > 1 ? "s" : ""} disponible${available.length > 1 ? "s" : ""} avec cette sélection (les signes っ, ッ et ー sont toujours admis).`}
           </p>
         )}

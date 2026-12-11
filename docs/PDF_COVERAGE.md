@@ -10,7 +10,7 @@ Machine-readable counterpart: [`src/content/source-manifest.json`](../src/conten
 | --- | --- | --- |
 | Prononciation | 1–3 | Integrated (tables, rules, examples, writing of を/ぢ/づ) |
 | Sommaire | 4–6 | Used for the titles of lessons 11–20 |
-| Salutations | 7 | Integrated, illustration cropped |
+| Salutations | 7 | Integrated, illustration redrawn |
 | Leçons 1–10 | 8–56 | Integrated: explanations, tables, dialogues, vocabulary, illustrations, every exercise of the PDF |
 | Leçons 11–20 | — | **Absent from the file** (only in the summary): listed as unavailable, no content invented |
 
@@ -22,7 +22,7 @@ Machine-readable counterpart: [`src/content/source-manifest.json`](../src/conten
 - **p48** has pictures only: the adjective pairs are deduced from the pictures and the p47 vocabulary; the handwritten words of a student were masked in the cropped illustration.
 - **Student handwriting** (notably pp. 12–15, 17, 34–35, 41–42, 48) is excluded: it contains answers, some of them wrong.
 - **L4 item 11** (« A.M. 12:30 » [sic]) and **L9 item 10** (third line missing) are kept only in their readable part.
-- The illustrations are crops of the scans (`public/illustrations/`), in greyscale; the photo quality of the scans limits their sharpness.
+- The illustrations of the scans are redrawn as scenes (Fluent Emoji drawings, SVG clocks, calendars and money) that keep their content: same objects, prices, times, days and pairs. The original crops remain in `public/illustrations/`. The PDF page numbers are kept in the content and the manifest but no longer shown in the interface.
 
 ## Statuses
 
@@ -193,7 +193,7 @@ Machine-readable counterpart: [`src/content/source-manifest.json`](../src/conten
 | 47 | lecon-09 | section | — | lecon-09#adjectifs-i, lecon-09#adjectifs-na, lecon-09#compteur | intégré |  |
 | 47 | lecon-09 | vocabulaire | — | 23 mots (l09-hiroi…) | intégré |  |
 | 47 | lecon-09 | exercice | L9-2 | l09-ex-type | adapté en exercice interactif |  |
-| 48 | lecon-09 | section | — | lecon-09#contraires, lecon-09#contraires-note | intégré | Page sans texte : paires d'adjectifs déduites des images ; annotations manuscrites masquées dans l'illustration. |
+| 48 | lecon-09 | section | — | lecon-09#contraires, lecon-09#contraires-note | intégré | Page sans texte : paires d'adjectifs déduites des images ; illustration redessinée. |
 | 48 | lecon-09 | exercice | L9-3 | l09-ex-3-1, l09-ex-3-2, l09-ex-3-3… (11) | adapté en exercice interactif |  |
 | 49 | lecon-09 | section | — | lecon-09#vocabulaire, lecon-09#no-omission | intégré |  |
 | 49 | lecon-09 | vocabulaire | — | 13 mots (l09-haittekudasai…) | intégré |  |

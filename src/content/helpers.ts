@@ -19,3 +19,17 @@ export function forLesson(lessonId: string, drafts: ExerciseDraft[]): ExerciseIn
 }
 
 export type { LessonModuleInput };
+
+/* ---------------- Scenes (drawn illustrations) ---------------- */
+
+type Tile = { drawings: string[]; ja?: string; fr?: string; tag?: string; clock?: string; n?: number };
+
+/** Tile of a scene: drawing keys of `drawings.json`, then labels. */
+export function tile(drawings: string | string[], ja?: string, fr?: string, extra: Omit<Tile, "drawings" | "ja" | "fr"> = {}): Tile {
+  return { drawings: Array.isArray(drawings) ? drawings : [drawings], ja, fr, ...extra };
+}
+
+/** Illustration drawn from tiles. `pages` are the PDF pages the scene stands for. */
+export function tiles(alt: string, items: Tile[], pages: number[] = [], layout: "grid" | "pairs" | "row" = "grid") {
+  return { alt, pages, scene: { kind: "tiles" as const, items, layout } };
+}

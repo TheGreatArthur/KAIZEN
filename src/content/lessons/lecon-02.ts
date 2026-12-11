@@ -1,4 +1,4 @@
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-02";
 
@@ -119,7 +119,7 @@ const exercises = forLesson(L, [
     id: "l02-ex-conj-table",
     type: "fill",
     instruction: "Complétez le tableau de conjugaison de « être ».",
-    template: "Présent : です / ではありません — Passé : {{0}} / {{1}}",
+    template: "Présent : です / ではありません · Passé : {{0}} / {{1}}",
     blanks: [{ accepted: ["でした"] }, { accepted: ["ではありませんでした", "じゃありませんでした"] }],
     correction: {
       acceptedAnswers: ["でした / ではありませんでした"],
@@ -303,7 +303,24 @@ export const lecon02: LessonModuleInput = {
         id: "illustration",
         kind: "illustration",
         title: "しごと",
-        illustration: { src: "/illustrations/p12-shigoto.jpg", alt: "Un professeur âgé avec un cartable et un sportif avec un sac « SPORT ».", pages: [12] },
+        illustration: tiles(
+          "Douze métiers.",
+          [
+            tile("student", "がくせい", "étudiant"),
+            tile("teacher", "せんせい", "professeur"),
+            tile("office-worker", "かいしゃいん", "employé"),
+            tile("bank", "ぎんこういん", "employé de banque"),
+            tile("doctor", "いしゃ", "médecin"),
+            tile("judge", "べんごし", "avocat"),
+            tile("abacus", "かいけいし", "comptable"),
+            tile("builder", "けんちくか", "architecte"),
+            tile("technologist", "ぎし", "ingénieur"),
+            tile("artist", "がか", "peintre"),
+            tile("police", "けいかん", "policier"),
+            tile("nurse", "かんごし", "infirmier"),
+          ],
+          [12],
+        ),
         source: pdf([12]),
       },
       {

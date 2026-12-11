@@ -233,16 +233,11 @@ function Practice({
             </>
           ) : (
             <p className="text-sm text-muted">
-              {guided
-                ? "Mode guidé : le modèle est affiché en gris et une flèche indique le trait suivant."
-                : "Mode libre : tracez le caractère de mémoire, le modèle apparaît après validation."}{" "}
-              Tracez trait par trait, en respectant l&apos;ordre et le sens, puis cliquez sur «&nbsp;Valider&nbsp;».
+              {guided ? "Le modèle et le trait suivant sont affichés." : "De mémoire. Le modèle apparaît après validation."} Respectez l&apos;ordre et le sens
+              des traits.
             </p>
           )}
-          <p className="mt-4 border-t border-line pt-3 text-xs text-muted">
-            La note compare approximativement votre tracé au modèle KanjiVG (position, forme, sens et ordre des traits). Elle ne remplace pas l&apos;œil
-            d&apos;un enseignant : un tracé bien noté peut rester maladroit, et inversement.
-          </p>
+          <p className="mt-4 border-t border-line pt-3 text-xs text-muted">La note compare approximativement votre tracé au modèle KanjiVG.</p>
         </div>
       </div>
     </div>

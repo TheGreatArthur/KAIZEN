@@ -1,5 +1,5 @@
 import { numberReading, priceReading } from "@/lib/japanese/numbers";
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-08";
 
@@ -24,6 +24,23 @@ const euroExercises: ExerciseDraft[] = EUROS.map((n, i) => ({
   usage: "both",
 }));
 
+const ITEM_DRAWINGS: Record<string, string> = {
+  hon: "book",
+  enpitsu: "pencil",
+  kaban: "handbag",
+  macchi: "fire",
+  zasshi: "rolled-newspaper",
+  tokei: "watch",
+  kamera: "camera",
+  terebi: "tv",
+  tabako: "cigarette",
+  shinbun: "newspaper",
+  rajio: "radio",
+  kuruma: "car",
+};
+
+const yen = (price: number) => `${price.toLocaleString("fr-FR")} 円`;
+
 const ITEMS: [id: string, name: string, price: number, fr: string, inPdfList: boolean][] = [
   ["enpitsu", "えんぴつ", 60, "crayon", true],
   ["kaban", "かばん", 9800, "sac", true],
@@ -44,13 +61,9 @@ const priceExercises: ExerciseDraft[] = ITEMS.map(([id, name, price, fr, inList]
   answerKind: "japanese",
   open: false,
   acceptDigits: false,
-  instruction: `Regardez l'étiquette (${price.toLocaleString("fr-FR")} 円) et répondez en hiragana.`,
+  instruction: "Répondez en hiragana d'après l'étiquette.",
   prompt: `この ${name}は、いくらですか。`,
-  illustration: {
-    src: "/illustrations/p42-prix.jpg",
-    alt: "Objets avec leur prix : livre 1 200 円, crayons 60 円, sac 9 800 円, allumettes 20 円, cigarettes 250 円, magazine 120 円, journal 100 円, montre 36 800 円, appareil photo 45 600 円, radio 37 000 円, télévision 24 000 円, voiture 1 539 000 円.",
-    pages: [42],
-  },
+  illustration: tiles(`${fr} : ${yen(price)}`, [tile(ITEM_DRAWINGS[id], name, fr, { tag: yen(price) })], [42], "row"),
   glossary: name === "ラジオ" ? [{ japanese: "ラジオ", french: "radio" }] : [],
   correction: {
     acceptedAnswers: [`${priceReading(price)}です`],
@@ -127,7 +140,7 @@ const exercises = forLesson(L, [
       acceptedAnswers: [
         "こんにちは。それを みせて ください。／その かびんです。／あの おおきい かびんは、いくらですか。／もう すこし やすい かびんが ありますか。／じゃあ、これを ください。",
       ],
-      explanation: "Reprenez les répliques du client du dialogue かいもの (p43).",
+      explanation: "Reprenez les répliques du client du dialogue かいもの.",
     },
     conceptIds: ["l08-kudasai-notion", "l08-kono-sono", "l08-ikura-notion"],
     difficulty: 3,
@@ -278,7 +291,7 @@ export const lecon08: LessonModuleInput = {
         id: "monnaie",
         kind: "illustration",
         title: "La monnaie japonaise",
-        illustration: { src: "/illustrations/p41-monnaie.jpg", alt: "Pièces japonaises et billets de 1 000 et 10 000 yens.", pages: [41] },
+        illustration: { alt: "Pièces de 1, 5, 10, 50, 100 et 500 yens ; billets de 1 000, 5 000 et 10 000 yens.", pages: [41], scene: { kind: "money" } },
         source: pdf([41]),
       },
       {
@@ -314,7 +327,11 @@ export const lecon08: LessonModuleInput = {
         id: "prix",
         kind: "illustration",
         title: "2. Les prix",
-        illustration: { src: "/illustrations/p42-prix.jpg", alt: "Objets avec étiquettes de prix en yens.", pages: [42] },
+        illustration: tiles(
+          "Objets et leur prix en yens.",
+          [["hon", "ほん", 1200, "livre", true] as const, ...ITEMS].map(([id, name, price, fr]) => tile(ITEM_DRAWINGS[id], name, fr, { tag: yen(price) })),
+          [42],
+        ),
         source: pdf([42]),
       },
       {

@@ -94,7 +94,9 @@ export function evaluate(e: Exercise, a: AnswerValue, dictionary: ReadingDiction
 
   if (e.type === "text" && a.type === "text") {
     const accepted =
-      e.answerKind === "japanese" ? [...e.correction.acceptedAnswers, ...widenJapaneseAnswers(e.correction.acceptedAnswers, e.prompt)] : e.correction.acceptedAnswers;
+      e.answerKind === "japanese"
+        ? [...e.correction.acceptedAnswers, ...widenJapaneseAnswers(e.correction.acceptedAnswers, e.prompt)]
+        : e.correction.acceptedAnswers;
     const r = checkText(a.value, accepted, e.answerKind, { open: e.open, dictionary, acceptDigits: e.acceptDigits });
     return {
       ...base,

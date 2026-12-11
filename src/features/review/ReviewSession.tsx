@@ -160,7 +160,7 @@ export function ReviewSession() {
               Réviser ({Math.min(due.length, SESSION_SIZE)})
             </button>
           ) : (
-            <p className="text-sm text-muted">Rien à réviser pour l&apos;instant. Les exercices, examens et kana pratiqués alimentent les révisions.</p>
+            <p className="text-sm text-muted">Rien à réviser pour l&apos;instant.</p>
           )}
           <details className="text-sm">
             <summary className="cursor-pointer">Fonctionnement</summary>

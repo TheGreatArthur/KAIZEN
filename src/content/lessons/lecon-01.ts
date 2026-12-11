@@ -374,9 +374,13 @@ export const lecon01: LessonModuleInput = {
         kind: "illustration",
         title: "はじめまして",
         illustration: {
-          src: "/illustrations/p08-hajimemashite.jpg",
-          alt: "Deux personnes se saluent en s'inclinant. Bulles : « はじめまして どうぞよろしく ».",
+          alt: "Deux personnes se saluent en s'inclinant et disent « はじめまして、どうぞ よろしく ».",
           pages: [8],
+          scene: {
+            kind: "conversation",
+            left: { drawing: "bowing", says: "はじめまして。どうぞ よろしく。" },
+            right: { drawing: "bowing", says: "はじめまして。どうぞ よろしく。" },
+          },
         },
         source: pdf([8]),
       },

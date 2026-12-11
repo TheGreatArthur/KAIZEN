@@ -1,23 +1,23 @@
 import { getVocabulary } from "@/content";
+import { VOCABULARY_DRAWINGS } from "@/content/vocabulary-drawings";
 import type { JapaneseText, LessonSection } from "@/types/content";
 import { SpeakButton } from "@/components/SpeakButton";
+import { Drawing } from "@/features/illustrations/Drawing";
+import { Illustration } from "@/features/illustrations/Scene";
 
-function Source({ section }: { section: LessonSection }) {
-  if (section.source.origin !== "pdf") return <p className="mt-2 text-xs text-muted">Complément ajouté par l&apos;application.</p>;
-  return <p className="mt-2 text-xs text-muted">PDF p. {section.source.pages.join(", ")}</p>;
-}
+const HAS_KANA = /[぀-ヿ]/u;
 
-function JapaneseLine({ item }: { item: JapaneseText }) {
+function JapaneseLine({ item, size = "text-lg" }: { item: JapaneseText; size?: string }) {
   return (
-    <div className="flex flex-col">
-      <span className="flex flex-wrap items-center gap-2">
-        <span lang="ja" className="font-jp text-lg">
+    <div className="flex flex-col gap-0.5">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span lang="ja" className={`font-jp ${size}`}>
           {item.japanese}
         </span>
-        <SpeakButton text={item.japanese} label="Écouter" className="min-h-9 px-2 py-0 text-xs" />
+        <SpeakButton text={item.japanese} compact />
       </span>
       {item.romaji && <span className="romaji text-sm text-muted">{item.romaji}</span>}
-      {item.french && <span className="text-sm">{item.french}</span>}
+      {item.french && <span className="text-sm text-muted">{item.french}</span>}
     </div>
   );
 }
@@ -34,8 +34,8 @@ function Body({ section }: { section: LessonSection }) {
       );
     case "grammar":
       return (
-        <div className="flex flex-col gap-3">
-          <ul className="flex flex-col gap-1 rounded-md bg-card-muted p-3">
+        <div className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-1.5 rounded-2xl border-l-[3px] border-accent bg-accent-soft/60 px-4 py-3">
             {section.rules.map((r, i) => (
               <li key={i} className="font-jp">
                 {r}
@@ -43,9 +43,9 @@ function Body({ section }: { section: LessonSection }) {
             ))}
           </ul>
           {section.examples.length > 0 && (
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col divide-y divide-line">
               {section.examples.map((e, i) => (
-                <li key={i}>
+                <li key={i} className="py-2.5 first:pt-0 last:pb-0">
                   <JapaneseLine item={e} />
                 </li>
               ))}
@@ -55,41 +55,48 @@ function Body({ section }: { section: LessonSection }) {
       );
     case "examples":
       return (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col divide-y divide-line">
           {section.items.map((e, i) => (
-            <li key={i}>
+            <li key={i} className="py-2.5 first:pt-0 last:pb-0">
               <JapaneseLine item={e} />
             </li>
           ))}
         </ul>
       );
-    case "dialogue":
+    case "dialogue": {
+      const speakers = [...new Set(section.lines.map((l) => l.speaker))];
       return (
         <div className="flex flex-col gap-3">
           {section.context && <p className="text-sm text-muted">{section.context}</p>}
-          <dl className="flex flex-col gap-3">
-            {section.lines.map((l, i) => (
-              <div key={i} className="grid gap-1 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                <dt lang="ja" className="font-jp font-semibold">
-                  {l.speaker}
-                </dt>
-                <dd>
-                  <JapaneseLine item={l} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <ol className="flex flex-col gap-2.5">
+            {section.lines.map((l, i) => {
+              const right = speakers.indexOf(l.speaker) % 2 === 1;
+              return (
+                <li key={i} className={`flex flex-col gap-1 ${right ? "items-end text-right" : "items-start"}`}>
+                  <span lang="ja" className="px-1 font-jp text-xs font-semibold text-muted">
+                    {l.speaker}
+                  </span>
+                  <div
+                    className={`max-w-[92%] rounded-3xl px-4 py-2.5 sm:max-w-[80%] ${right ? "rounded-br-lg bg-accent-soft" : "rounded-bl-lg bg-card-muted"}`}
+                  >
+                    <JapaneseLine item={l} size="text-base" />
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       );
+    }
     case "table":
       return (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-max border-collapse text-sm">
+        <div className="-mx-1 overflow-x-auto px-1">
+          <table className="w-full min-w-max border-separate border-spacing-0 text-sm">
             {section.caption && <caption className="mb-2 text-left text-muted">{section.caption}</caption>}
             <thead>
               <tr>
                 {section.columns.map((c) => (
-                  <th key={c} scope="col" className="border-b border-line p-2 text-left">
+                  <th key={c} scope="col" className="border-b border-line px-3 py-2 text-left text-xs font-semibold tracking-wide text-muted uppercase">
                     {c}
                   </th>
                 ))}
@@ -97,9 +104,13 @@ function Body({ section }: { section: LessonSection }) {
             </thead>
             <tbody>
               {section.rows.map((r, i) => (
-                <tr key={i} className="border-b border-line">
+                <tr key={i} className="even:bg-card-muted/60">
                   {r.map((cell, k) => (
-                    <td key={k} lang={/[぀-ヿ]/u.test(cell) ? "ja" : undefined} className={`p-2 align-top ${/[぀-ヿ]/u.test(cell) ? "font-jp" : ""}`}>
+                    <td
+                      key={k}
+                      lang={HAS_KANA.test(cell) ? "ja" : undefined}
+                      className={`px-3 py-2 align-top first:rounded-l-xl last:rounded-r-xl ${HAS_KANA.test(cell) ? "font-jp text-base" : ""}`}
+                    >
                       {cell}
                     </td>
                   ))}
@@ -115,16 +126,24 @@ function Body({ section }: { section: LessonSection }) {
           {section.vocabularyIds.map((id) => {
             const v = getVocabulary(id);
             if (!v) return null;
+            const drawing = VOCABULARY_DRAWINGS[id];
             return (
-              <li key={id} className="flex flex-col rounded-md border border-line p-2">
-                <span className="flex flex-wrap items-center gap-2">
-                  <span lang="ja" className="font-jp text-lg">
-                    {v.japanese}
+              <li key={id} className="flex items-center gap-3 rounded-2xl bg-card-muted px-3 py-2.5">
+                {drawing ? (
+                  <Drawing name={drawing} size={40} className="shrink-0" />
+                ) : (
+                  <span aria-hidden className="size-10 shrink-0 rounded-xl border border-dashed border-line" />
+                )}
+                <span className="flex min-w-0 flex-col">
+                  <span className="flex flex-wrap items-center gap-x-2">
+                    <span lang="ja" className="font-jp text-lg">
+                      {v.japanese}
+                    </span>
+                    <SpeakButton text={v.reading} compact />
                   </span>
-                  <SpeakButton text={v.reading} label="Écouter" className="min-h-9 px-2 py-0 text-xs" />
+                  {v.romaji && <span className="romaji text-xs text-muted">{v.romaji}</span>}
+                  <span className="text-sm">{v.french}</span>
                 </span>
-                {v.romaji && <span className="romaji text-sm text-muted">{v.romaji}</span>}
-                <span className="text-sm">{v.french}</span>
               </li>
             );
           })}
@@ -132,31 +151,34 @@ function Body({ section }: { section: LessonSection }) {
       );
     case "illustration":
       return (
-        <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={section.illustration.src} alt={section.illustration.alt} className="max-h-[28rem] w-auto rounded-md border border-line" loading="lazy" />
-          {section.illustration.caption && <figcaption className="mt-1 text-sm text-muted">{section.illustration.caption}</figcaption>}
-        </figure>
+        <div className="flex flex-col gap-2">
+          <Illustration illustration={section.illustration} />
+          {section.illustration.caption && <p className="text-sm text-muted">{section.illustration.caption}</p>}
+        </div>
       );
     case "note":
       return (
-        <p className={`rounded-md border-l-4 p-3 text-sm ${section.tone === "warning" ? "border-warning bg-warning-soft" : "border-accent bg-card-muted"}`}>
+        <p
+          className={`rounded-2xl border-l-[3px] px-4 py-3 text-sm ${section.tone === "warning" ? "border-warning bg-warning-soft" : "border-indigo bg-card-muted"}`}
+        >
           {section.text}
         </p>
       );
   }
 }
 
+/** Strips page references such as "(p25)" kept in some titles of the source. */
+const cleanTitle = (title: string) => title.replace(/\s*\(p\.?\s?\d+(?:[-–]\d+)?\)/g, "");
+
 export function LessonSections({ sections }: { sections: LessonSection[] }) {
   return (
     <div className="flex flex-col gap-4">
       {sections.map((s) => (
-        <section key={s.id} id={s.id} aria-labelledby={`h-${s.id}`} className="card scroll-mt-20 p-4 sm:p-5">
-          <h2 id={`h-${s.id}`} className="mb-3 text-lg font-semibold">
-            {s.title}
+        <section key={s.id} id={s.id} aria-labelledby={`h-${s.id}`} className="card scroll-mt-24 p-4 sm:p-6">
+          <h2 id={`h-${s.id}`} className="mb-4 font-display text-lg font-semibold tracking-tight">
+            {cleanTitle(s.title)}
           </h2>
           <Body section={s} />
-          <Source section={s} />
         </section>
       ))}
     </div>

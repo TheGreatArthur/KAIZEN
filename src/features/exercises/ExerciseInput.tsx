@@ -7,6 +7,7 @@ import type { Tolerance } from "@/features/kana/handwriting/strokeMatcher";
 import type { Exercise } from "@/types/content";
 import type { AnswerValue } from "./evaluate";
 import { HandwritingInput } from "./HandwritingInput";
+import { Illustration } from "@/features/illustrations/Scene";
 
 function hash(text: string): number {
   let h = 2166136261;
@@ -45,15 +46,7 @@ export function ExercisePrompt({ exercise, showRomaji }: { exercise: Exercise; s
   return (
     <div className="flex flex-col gap-3">
       <p className="font-medium">{exercise.instruction}</p>
-      {exercise.illustration && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={exercise.illustration.src}
-          alt={exercise.illustration.alt}
-          className="max-h-72 w-auto self-start rounded-md border border-line"
-          loading="lazy"
-        />
-      )}
+      {exercise.illustration && <Illustration illustration={exercise.illustration} compact />}
       {exercise.prompt && (
         <div className="flex flex-wrap items-center gap-3">
           <p lang="ja" className="font-jp text-2xl">

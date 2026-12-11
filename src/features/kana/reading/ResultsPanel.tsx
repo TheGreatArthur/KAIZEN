@@ -23,7 +23,7 @@ export function ResultsPanel({ cards, durationMs, onRetryMistakes, onNewQuiz, on
     <section className="mx-auto flex max-w-3xl flex-col gap-6 rounded-3xl bg-card p-6 border border-line sm:p-10" aria-labelledby="results-title">
       <div className="text-center">
         <h2 id="results-title" ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">
-          {score === 100 ? "Parfait ! 🎉" : score >= 80 ? "Très bien !" : "Continuez comme ça !"}
+          {score === 100 ? "Parfait" : score >= 80 ? "Très bien" : "À retravailler"}
         </h2>
         <div className="mt-6 flex justify-center gap-10">
           <div>

@@ -5,13 +5,28 @@ const L = "lecon-07";
 
 const MONTH_FR = ["", "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 
+/** Calendar of a month of 2027, weeks starting on Sunday. */
+const monthCalendar = (m: number, circled: number[] = []) => ({
+  alt: `Calendrier ${/^[aeiouyéèh]/.test(MONTH_FR[m]) ? "d'" : "de "}${MONTH_FR[m]}${circled.length ? `, le ${circled.join(", ")} entouré` : ""}.`,
+  pages: [37],
+  scene: {
+    kind: "calendar" as const,
+    title: MONTH_FR[m].charAt(0).toUpperCase() + MONTH_FR[m].slice(1),
+    firstWeekday: new Date(Date.UTC(2027, m - 1, 1)).getUTCDay(),
+    days: new Date(Date.UTC(2027, m, 0)).getUTCDate(),
+    circled,
+    labels: "ja" as const,
+  },
+});
+
 const monthExercises: ExerciseDraft[] = [4, 9, 11, 8, 12].map((m, i) => ({
   id: `l07-ex-2-1-${i + 1}`,
   type: "text",
   answerKind: "japanese",
   open: false,
-  instruction: `Le calendrier montré est celui ${/^[aeiouyéèh]/.test(MONTH_FR[m]) ? "d'" : "de "}${MONTH_FR[m]}. Répondez.`,
+  instruction: "Quel est ce mois ?",
   prompt: "なんがつ ですか。",
+  illustration: monthCalendar(m),
   correction: {
     acceptedAnswers: [`${monthReading(m)}です`],
     explanation: `${MONTH_FR[m]} = ${monthReading(m).replace(/\[([^|]+)\|([^\]]+)\]/, "$1 / $2")}.${m === 4 ? " Attention : avril se dit しがつ (pas よんがつ)." : m === 9 ? " Attention : septembre se dit くがつ (pas きゅうがつ)." : ""}`,
@@ -34,8 +49,9 @@ const dateExercises: ExerciseDraft[] = (
   type: "text",
   answerKind: "japanese",
   open: false,
-  instruction: `Sur le calendrier ${/^[aeiouyéèh]/.test(MONTH_FR[m]) ? "d'" : "de "}${MONTH_FR[m]}, le ${d} est entouré. Répondez.`,
+  instruction: "Quelle est la date entourée ?",
   prompt: "なんがつ なんにち ですか。",
+  illustration: monthCalendar(m, [d]),
   correction: {
     acceptedAnswers: [`${dateReading(m, d)}です`],
     explanation: `Le ${d} ${MONTH_FR[m]} = ${dateReading(m, d).replace(/\[([^|]+)\|[^\]]+\]/g, "$1")}.${d === 2 ? " Les jours 1 à 10 ont des lectures particulières : le 2 = ふつか." : ""}`,
@@ -192,7 +208,7 @@ const exercises = forLesson(L, [
       { left: "さらいげつ", right: "dans 2 mois" },
     ],
     correction: {
-      acceptedAnswers: ["Voir le tableau たんご (p39)"],
+      acceptedAnswers: ["Voir le tableau たんご"],
       explanation: "せん- = précédent, こん- = actuel, らい- = suivant, さらい- = dans deux…, せんせん- = il y a deux…",
     },
     conceptIds: ["l07-relative-months"],
@@ -275,9 +291,9 @@ export const lecon07: LessonModuleInput = {
         kind: "illustration",
         title: "Le calendrier de décembre",
         illustration: {
-          src: "/illustrations/p36-decembre.jpg",
-          alt: "Calendrier de décembre avec les jours de la semaine en kanji et en anglais ; le 15 est un mercredi.",
+          alt: "Calendrier de décembre : le 1er est un mercredi, comme le 15.",
           pages: [36],
+          scene: { kind: "calendar", title: "Décembre", firstWeekday: 3, days: 31, circled: [], labels: "ja" },
         },
         source: pdf([36]),
       },

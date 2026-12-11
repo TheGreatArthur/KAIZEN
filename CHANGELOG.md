@@ -5,6 +5,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- Redesign: glass surfaces, hinomaru red accent, coherent light/dark/system theme, SVG icons and animations, bottom tab bar with icons.
+- Drawn scenes replace the PDF crops: Fluent Emoji drawings (MIT), SVG clocks, calendars, coins and notes; drawings next to vocabulary.
+- Wider answer tolerance: short or full-sentence Japanese answers, repeated topic, and French times written 8h, 8 h 00, 20h or 08:00.
 - Course rebuilt around the « Japonais niveau 1 » PDF: pronunciation, greetings and lessons 1–10, with sections, vocabulary, illustrations and source pages; lessons 11–20 listed as absent from the PDF.
 - Exercise engine (MCQ, text, fill-in, reordering, matching, dialogue, handwriting) with corrections after each answer.
 - Micro-exams per lesson: end-of-exam correction, configurable threshold, attempt history, best score, self-validation of unrecognized answers, notions to review.
@@ -13,6 +16,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Content integrity checks, `src/content/source-manifest.json`, `docs/PDF_COVERAGE.md`, component and Playwright tests.
 
 ### Changed
+- Shorter interface copy; no PDF page labels on screen.
 - Progress is a single versioned document (`kaizen:progress`) migrated from the v1 keys, which are kept.
 - Mobile bottom navigation; plain visual style.
 - Old routes `/hiragana/*` redirect to `/kana/hiragana/*`.

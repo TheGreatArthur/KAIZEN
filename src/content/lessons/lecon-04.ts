@@ -1,5 +1,5 @@
 import { timeReading } from "@/lib/japanese/numbers";
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-04";
 
@@ -9,6 +9,20 @@ const range = ([h1, m1, p1]: Time, [h2, m2, p2]: Time) => `${timeReading(h1, m1,
 const fmt = ([h, m, p]: Time) => `${p === "am" ? "A.M." : "P.M."} ${h}:${String(m).padStart(2, "0")}`;
 
 /** PDF p24 exercise 6: opening hours. */
+const PLACE_DRAWINGS: Record<string, string> = {
+  ゆうびんきょく: "post-office",
+  しごと: "briefcase",
+  がっこう: "school",
+  ひるやすみ: "bento",
+  レストラン: "restaurant",
+  デパート: "department-store",
+  スーパー: "supermarket",
+  びょういん: "hospital",
+  きっさてん: "cafe",
+  としょかん: "books",
+  こうえん: "park",
+};
+
 const PLACES: [number, string, string, Time, Time, Time?, Time?][] = [
   [1, "ゆうびんきょく", "la poste", [9, 0, "am"], [5, 30, "pm"]],
   [2, "しごと", "le travail", [9, 0, "am"], [5, 30, "pm"]],
@@ -33,6 +47,12 @@ const hoursExercises: ExerciseDraft[] = PLACES.map(([n, place, fr, a, b, c, d]) 
     open: false,
     instruction: `Horaires ${fr.replace(/^le /, "du ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} : ${fmt(a)} ~ ${fmt(b)}${c && d ? ` et ${fmt(c)} ~ ${fmt(d)}` : ""}.`,
     prompt: `${place}は、なんじから なんじまでですか。`,
+    illustration: tiles(
+      `${fr} : ${fmt(a)} ~ ${fmt(b)}`,
+      [tile(PLACE_DRAWINGS[place], place, undefined, { tag: `${fmt(a)} ~ ${fmt(b)}${c && d ? ` / ${fmt(c)} ~ ${fmt(d)}` : ""}` })],
+      [24],
+      "row",
+    ),
     placeholder: "ごぜん…じから ごご…じまでです",
     correction: {
       acceptedAnswers: [answer],
@@ -91,6 +111,12 @@ const readTimeExercises: ExerciseDraft[] = READ_TIMES.map(([id, h, m], i) => ({
   acceptDigits: false,
   instruction: "Écrivez cette heure en hiragana (ou en romaji).",
   prompt: `${h}:${String(m).padStart(2, "0")}`,
+  illustration: tiles(
+    `Horloge : ${h} h ${String(m).padStart(2, "0")}`,
+    [tile([], undefined, undefined, { clock: `${h}:${String(m).padStart(2, "0")}` })],
+    [21],
+    "row",
+  ),
   correction: {
     acceptedAnswers: [timeReading(h, m)],
     explanation:
@@ -177,7 +203,7 @@ const exercises = forLesson(L, [
       { left: "えいがかん", right: "cinéma" },
       { left: "どうぶつえん", right: "zoo" },
     ],
-    correction: { acceptedAnswers: ["Voir la liste たんご (p23)"], explanation: "Vocabulaire des lieux de la page 23." },
+    correction: { acceptedAnswers: ["Voir la liste たんご des lieux"], explanation: "Vocabulaire des lieux de la page 23." },
     conceptIds: ["l04-places"],
     difficulty: 1,
     source: pdf([23], "L4-5"),

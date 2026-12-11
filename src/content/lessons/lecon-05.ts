@@ -3,6 +3,12 @@ import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from
 
 const L = "lecon-05";
 
+const CALENDAR = {
+  alt: "Calendrier du mois : le 1er est un mardi, le 15 est entouré (mardi).",
+  pages: [28],
+  scene: { kind: "calendar" as const, title: "Le mois du devoir", firstWeekday: 2, days: 31, circled: [15], labels: "en" as const },
+};
+
 const RELATIVE: [key: string, japanese: string, french: string, offset: number][] = [
   ["ashita", "あした", "demain", 1],
   ["asatte", "あさって", "après-demain", 2],
@@ -159,8 +165,8 @@ const exercises = forLesson(L, [
     type: "text",
     answerKind: "japanese",
     open: false,
-    instruction: "Regardez le calendrier : quel jour de la semaine est le 15 (entouré) ?",
-    illustration: { src: "/illustrations/p28-calendrier.jpg", alt: "Calendrier : le 15 est entouré dans la colonne TUE (mardi).", pages: [28] },
+    instruction: "Quel jour de la semaine est le 15 (entouré) ?",
+    illustration: CALENDAR,
     prompt: "１５にちは なんようび ですか。",
     correction: { acceptedAnswers: ["(１５にちは)(、)かようびです"], explanation: "Le 15 est dans la colonne TUE : mardi = かようび." },
     conceptIds: ["l05-weekdays"],
@@ -170,7 +176,7 @@ const exercises = forLesson(L, [
   },
   ...dayQuestions("l05-ex-7-2", 2, [28], "L5-7", "Aujourd'hui le 15 (mardi)").map((e) => ({
     ...e,
-    illustration: { src: "/illustrations/p28-calendrier.jpg", alt: "Calendrier : le 15 est un mardi.", pages: [28] },
+    illustration: CALENDAR,
   })),
   {
     id: "l05-ex-dialogue-comprehension",
@@ -268,7 +274,7 @@ export const lecon05: LessonModuleInput = {
       {
         id: "revision-questions",
         kind: "examples",
-        title: "1. ふくしゅう : questions de révision (p25)",
+        title: "1. ふくしゅう : questions de révision",
         items: [
           {
             japanese: "わださんの かいしゃの でんわばんごうは、なんですか。",
@@ -388,7 +394,7 @@ export const lecon05: LessonModuleInput = {
         id: "calendrier",
         kind: "illustration",
         title: "7. しゅくだい : le calendrier",
-        illustration: { src: "/illustrations/p28-calendrier.jpg", alt: "Calendrier du mois : le 15 est entouré, dans la colonne TUE (mardi).", pages: [28] },
+        illustration: CALENDAR,
         source: pdf([28]),
       },
     ],

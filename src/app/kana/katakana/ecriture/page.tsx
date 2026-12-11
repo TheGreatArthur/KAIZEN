@@ -7,11 +7,7 @@ export const metadata: Metadata = { title: "Écriture des katakana" };
 export default function KatakanaWritingPage() {
   return (
     <>
-      <PageHeader
-        title="Écriture des katakana"
-        back={{ href: "/kana/katakana", label: "← Katakana" }}
-        subtitle="Tracez au doigt, au stylet ou à la souris. Mode guidé (modèle et flèche du trait suivant) ou libre."
-      />
+      <PageHeader title="Écriture des katakana" back={{ href: "/kana/katakana", label: "← Katakana" }} subtitle="Au doigt, au stylet ou à la souris." />
       <CalligraphyExercise script="katakana" />
     </>
   );

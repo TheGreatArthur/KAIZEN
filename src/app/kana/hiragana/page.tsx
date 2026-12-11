@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Hiragana" };
 export default function HiraganaPage() {
   return (
     <>
-      <PageHeader title="Hiragana あ" back={{ href: "/kana", label: "← Kana" }} subtitle="Syllabaire de base : mots japonais, particules et terminaisons." />
+      <PageHeader title="Hiragana あ" back={{ href: "/kana", label: "← Kana" }} subtitle="Mots japonais, particules et terminaisons." />
       <div className="mb-6 flex flex-wrap gap-2">
         <Link href="/kana/hiragana/lecture" className="btn-primary">
           Lecture

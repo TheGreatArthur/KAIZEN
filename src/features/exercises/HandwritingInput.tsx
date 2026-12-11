@@ -71,7 +71,7 @@ export function HandwritingInput({
           Effacer
         </button>
       </div>
-      <p className="text-xs text-muted">Comparaison approximative avec le modèle : à prendre comme une indication.</p>
+      <p className="text-xs text-muted">Comparaison indicative avec le modèle.</p>
     </div>
   );
 }

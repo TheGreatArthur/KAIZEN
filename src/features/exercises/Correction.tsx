@@ -10,23 +10,47 @@ export const STATUS_LABEL: Record<AnswerStatus, string> = {
 };
 
 const STATUS_STYLE: Record<AnswerStatus, string> = {
-  correct: "border-success bg-success-soft",
-  incorrect: "border-error bg-error-soft",
-  unrecognized: "border-warning bg-warning-soft",
+  correct: "bg-success-soft text-success",
+  incorrect: "bg-error-soft text-error",
+  unrecognized: "bg-warning-soft text-warning",
 };
+
+/** Verdict mark drawn stroke by stroke: check, cross or question. */
+function VerdictMark({ status }: { status: AnswerStatus }) {
+  const paths =
+    status === "correct"
+      ? ["M7 12.5l3.2 3.2L17 9"]
+      : status === "incorrect"
+        ? ["M8.5 8.5l7 7", "M15.5 8.5l-7 7"]
+        : ["M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6", "M12 16.8v.2"];
+  return (
+    <span aria-hidden className={`animate-pop grid size-9 shrink-0 place-items-center rounded-full ${STATUS_STYLE[status]}`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        {paths.map((d, i) => (
+          <path
+            key={d}
+            d={d}
+            pathLength={1}
+            className="draw"
+            style={{ "--len": 1, "--dur": "420ms", "--delay": `${120 + i * 160}ms` } as React.CSSProperties}
+          />
+        ))}
+      </svg>
+    </span>
+  );
+}
 
 /** Correction panel: verdict, expected answer, accepted variants, explanation, rule and hints. */
 export function Correction({ exercise, evaluation, given }: { exercise: Exercise; evaluation: Evaluation; given?: string }) {
   const variants = exercise.type === "text" || exercise.type === "choice" ? exercise.correction.acceptedAnswers.map(displayPattern) : [];
   const status = evaluation.status;
   return (
-    <div className={`rounded-lg border-l-4 p-3 ${STATUS_STYLE[status]}`} role="status">
-      <p className="font-semibold">{STATUS_LABEL[status]}</p>
-      {status === "unrecognized" && (
-        <p className="text-sm">
-          Votre réponse ne figure pas parmi les réponses prévues : elle n&apos;est pas forcément fausse. Comparez-la avec la correction.
-        </p>
-      )}
+    <div className="animate-pop rounded-2xl bg-card-muted p-4" role="status">
+      <div className="mb-2 flex items-center gap-3">
+        <VerdictMark status={status} />
+        <p className="text-lg font-semibold">{STATUS_LABEL[status]}</p>
+      </div>
+      {status === "unrecognized" && <p className="text-sm text-muted">Réponse non prévue, pas forcément fausse. Comparez avec la correction.</p>}
       {given !== undefined && given !== "" && status !== "correct" && (
         <p className="mt-1 text-sm">
           Votre réponse : <span className="font-jp">{given}</span>
@@ -61,7 +85,7 @@ export function Correction({ exercise, evaluation, given }: { exercise: Exercise
               <li key={v}>{v}</li>
             ))}
           </ul>
-          <p className="text-xs text-muted">Entre parenthèses : partie facultative ; [a|b] : l&apos;une ou l&apos;autre ; … : réponse libre.</p>
+          <p className="text-xs text-muted">(…) facultatif · [a|b] au choix</p>
         </details>
       )}
       <p className="mt-2 text-sm">{exercise.correction.explanation}</p>

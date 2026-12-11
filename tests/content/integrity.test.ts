@@ -6,6 +6,11 @@ import { type AnswerValue, evaluate } from "@/features/exercises/evaluate";
 import { canonicalAnswer } from "@/lib/corrections/patterns";
 import { HIRAGANA, KATAKANA } from "@/content/kana";
 import { buildManifest, checkIntegrity, patternSyntaxError } from "@/lib/validation/integrity";
+import catalogue from "@/content/drawings.json";
+import { VOCABULARY_DRAWINGS } from "@/content/vocabulary-drawings";
+import type { Illustration } from "@/types/content";
+
+const VOCABULARY_DRAWINGS_KEYS = Object.values(VOCABULARY_DRAWINGS);
 
 const MANIFEST_PATH = join(process.cwd(), "src/content/source-manifest.json");
 
@@ -15,14 +20,22 @@ describe("content integrity", () => {
     expect(issues.map((i) => `${i.code} ${i.id}: ${i.message}`)).toEqual([]);
   });
 
-  it("references existing illustration files", () => {
-    const srcs = new Set<string>();
+  it("references existing illustration files and drawings", () => {
+    const illustrations: Illustration[] = [];
     for (const m of MODULES) {
-      for (const s of m.lesson.sections) if (s.kind === "illustration") srcs.add(s.illustration.src);
-      for (const e of m.exercises) if (e.illustration) srcs.add(e.illustration.src);
+      for (const s of m.lesson.sections) if (s.kind === "illustration") illustrations.push(s.illustration);
+      for (const e of m.exercises) if (e.illustration) illustrations.push(e.illustration);
     }
-    const missing = [...srcs].filter((src) => !existsSync(join(process.cwd(), "public", src)));
-    expect(missing).toEqual([]);
+    const drawings = new Set<string>(VOCABULARY_DRAWINGS_KEYS);
+    for (const i of illustrations) {
+      const scene = i.scene;
+      if (scene?.kind === "tiles") scene.items.forEach((t) => t.drawings.forEach((d) => drawings.add(d)));
+      if (scene?.kind === "conversation") [scene.left.drawing, scene.right.drawing].forEach((d) => drawings.add(d));
+    }
+    const missingFiles = illustrations.flatMap((i) => (i.src && !existsSync(join(process.cwd(), "public", i.src)) ? [i.src] : []));
+    const unknown = [...drawings].filter((d) => !(d in catalogue) || !existsSync(join(process.cwd(), "public/drawings", `${d}.svg`)));
+    expect(missingFiles).toEqual([]);
+    expect(unknown).toEqual([]);
   });
 
   it("keeps lessons in PDF order", () => {

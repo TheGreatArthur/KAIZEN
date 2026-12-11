@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { parseProgressDocument } from "@/features/progress/migrations";
 import { setPreferences } from "@/features/progress/progress";
 import type { Preferences } from "@/schemas/progress";
+import { Switch } from "@/components/Switch";
+import { ThemePicker } from "@/components/ThemeToggle";
 import { replaceProgress, resetProgress, updateProgress, useProgress, useStorageStatus } from "@/stores/progressStore";
 
 export function SettingsPanel() {
@@ -39,9 +41,7 @@ export function SettingsPanel() {
   return (
     <div className="flex flex-col gap-6">
       {status && !status.persistent && (
-        <p className="rounded-lg bg-warning-soft p-3 text-sm">
-          Le stockage local est indisponible (navigation privée ?) : la progression sera perdue à la fermeture.
-        </p>
+        <p className="rounded-lg bg-warning-soft p-3 text-sm">Stockage local indisponible : la progression sera perdue à la fermeture.</p>
       )}
       {status?.warning && <p className="rounded-lg bg-warning-soft p-3 text-sm">{status.warning}</p>}
       {status?.saveError && <p className="rounded-lg bg-error-soft p-3 text-sm">{status.saveError}</p>}
@@ -50,8 +50,12 @@ export function SettingsPanel() {
         <h2 id="prefs" className="text-lg font-semibold">
           Préférences
         </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-medium">Apparence</span>
+          <ThemePicker />
+        </div>
         <label className="flex flex-col gap-1">
-          <span className="font-medium">Seuil de réussite des micro-examens : {p.preferences.examThreshold} %</span>
+          <span className="font-medium">Réussite des micro-examens : {p.preferences.examThreshold} %</span>
           <input
             type="range"
             min={50}
@@ -59,17 +63,11 @@ export function SettingsPanel() {
             step={5}
             value={p.preferences.examThreshold}
             onChange={(e) => set({ examThreshold: Number(e.target.value) })}
-            className="min-h-11"
+            className="min-h-11 accent-[var(--accent-fill)]"
           />
         </label>
-        <label className="flex min-h-11 items-center gap-2">
-          <input type="checkbox" checked={p.preferences.showRomaji} onChange={(e) => set({ showRomaji: e.target.checked })} />
-          Afficher les romaji dans les leçons et les exercices
-        </label>
-        <label className="flex min-h-11 items-center gap-2">
-          <input type="checkbox" checked={p.preferences.audio} onChange={(e) => set({ audio: e.target.checked })} />
-          Audio (synthèse vocale du navigateur, si une voix japonaise est installée)
-        </label>
+        <Switch checked={p.preferences.showRomaji} onChange={(v) => set({ showRomaji: v })} label="Romaji" />
+        <Switch checked={p.preferences.audio} onChange={(v) => set({ audio: v })} label="Audio" />
         <label className="flex flex-col gap-1">
           <span className="font-medium">Tolérance du tracé</span>
           <select
@@ -88,10 +86,7 @@ export function SettingsPanel() {
         <h2 id="data" className="text-lg font-semibold">
           Données
         </h2>
-        <p className="text-sm text-muted">
-          La progression est stockée dans ce navigateur (localStorage, schéma version {p.version}). Elle n&apos;est pas synchronisée entre appareils :
-          exportez-la puis importez-la pour la transférer.
-        </p>
+        <p className="text-sm text-muted">Enregistrée dans ce navigateur uniquement. Exportez-la pour la transférer.</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn" onClick={exportJson}>
             Exporter (JSON)
@@ -123,7 +118,7 @@ export function SettingsPanel() {
         ) : (
           <div role="alertdialog" aria-labelledby="reset-q" className="flex flex-col gap-2 rounded-lg border border-error p-3">
             <p id="reset-q" className="font-medium">
-              Effacer toute la progression (leçons, exercices, examens, kana, préférences) ? Cette action est irréversible : exportez d&apos;abord si besoin.
+              Tout effacer ? Action irréversible.
             </p>
             <div className="flex flex-wrap gap-2">
               <button

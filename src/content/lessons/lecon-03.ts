@@ -1,5 +1,5 @@
 import { numberReading } from "@/lib/japanese/numbers";
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-03";
 
@@ -29,6 +29,35 @@ const OBJECTS: [string, string, string, string?][] = [
   ["じしょ", "jisho", "dictionnaire", "辞書"],
 ];
 
+/** Drawing of each object (none exists for the handkerchief and the belt: the word is shown alone). */
+const OBJECT_DRAWINGS = [
+  "top-hat",
+  "glasses",
+  "necktie",
+  "",
+  "suit",
+  "luggage",
+  "umbrella",
+  "jeans",
+  "shoe",
+  "socks",
+  "skirt",
+  "watch",
+  "",
+  "coat",
+  "gem",
+  "ribbon",
+  "telephone",
+  "car",
+  "flower",
+  "key",
+  "newspaper",
+  "window",
+  "dictionary",
+];
+
+const objectTile = (n: number) => tile(OBJECT_DRAWINGS[n - 1] ? [OBJECT_DRAWINGS[n - 1]] : [], OBJECTS[n - 1][0], OBJECTS[n - 1][2], { n });
+
 const obj = (n: number) => OBJECTS[n - 1][0];
 const objFr = (n: number) => OBJECTS[n - 1][2];
 
@@ -37,7 +66,8 @@ function koSoADialogue(set: number, single: number, pairA: number, pairB: number
   return {
     id: `l03-ex-2-${set}`,
     type: "dialogue",
-    instruction: "Dialoguez comme dans l'exemple : les objets sont désignés par leur numéro dans la liste.",
+    instruction: "Dialoguez comme dans l'exemple.",
+    illustration: tiles(`Objets ${single}, ${pairA}, ${pairB} et ${pairB + 1}.`, [single, pairA, pairB, pairB + 1].map(objectTile), [16, 17]),
     lines: [
       { speaker: "Q", japanese: "これは、なんですか。" },
       { speaker: "R", cue: `Répondez : c'est l'objet ${single} (${objFr(single)}).`, accepted: [`それは(、)${obj(single)}です`] },
@@ -73,6 +103,16 @@ function koSoADialogue(set: number, single: number, pairA: number, pairB: number
   };
 }
 
+const OWNERS_SCENE = tiles(
+  "Mme Yoshida porte des lunettes de soleil et un parapluie ; le professeur tient un cartable ; M. Tanaka porte un sac de sport.",
+  [
+    tile(["woman", "sunglasses", "umbrella"], "よしださん", "lunettes de soleil, parapluie"),
+    tile(["old-man", "briefcase"], "せんせい", "cartable (かばん)"),
+    tile(["man", "backpack"], "たなかさん", "sac de sport (バッグ)"),
+  ],
+  [19],
+);
+
 const OWNER_ITEMS: [number, string, string, string, string][] = [
   // [item, object, French, wrongly asked owner, real owner]
   [1, "サングラス", "lunettes de soleil", "たなかさん", "よしださん"],
@@ -86,12 +126,8 @@ const ownerExercises: ExerciseDraft[] = OWNER_ITEMS.map(([n, object, fr, asked, 
   return {
     id: `l03-ex-4-${n}`,
     type: "dialogue",
-    instruction: "Regardez l'illustration (qui porte quoi ?) et dialoguez comme dans l'exemple.",
-    illustration: {
-      src: "/illustrations/p19-dare-no.jpg",
-      alt: "Mme Yoshida porte des lunettes de soleil et un parapluie ; le professeur tient un cartable ; M. Tanaka porte un sac « SPORT ».",
-      pages: [19],
-    },
+    instruction: "Qui porte quoi ? Dialoguez comme dans l'exemple.",
+    illustration: OWNERS_SCENE,
     glossary: [{ japanese: object, french: fr }],
     lines: same
       ? [
@@ -357,11 +393,11 @@ export const lecon03: LessonModuleInput = {
         id: "illustration",
         kind: "illustration",
         title: "Les objets",
-        illustration: {
-          src: "/illustrations/p16-objets.jpg",
-          alt: "Un homme avec chapeau, lunettes, cravate, costume, valise et parapluie ; une femme avec jupe, bas, broche, pull et ruban.",
-          pages: [16],
-        },
+        illustration: tiles(
+          "Objets 1 à 16 : vêtements et accessoires.",
+          OBJECTS.slice(0, 16).map((_, i) => objectTile(i + 1)),
+          [16],
+        ),
         source: pdf([16]),
       },
       {
@@ -386,7 +422,11 @@ export const lecon03: LessonModuleInput = {
         id: "illustration-2",
         kind: "illustration",
         title: "Objets 17 à 23",
-        illustration: { src: "/illustrations/p17-objets.jpg", alt: "Voiture, fenêtre, fleur, clé, téléphone, dictionnaire et journal.", pages: [17] },
+        illustration: tiles(
+          "Objets 17 à 23.",
+          OBJECTS.slice(16).map((_, i) => objectTile(i + 17)),
+          [17],
+        ),
         source: pdf([17]),
       },
       {
@@ -525,11 +565,7 @@ export const lecon03: LessonModuleInput = {
         id: "illustration-proprietaires",
         kind: "illustration",
         title: "Qui porte quoi ?",
-        illustration: {
-          src: "/illustrations/p19-dare-no.jpg",
-          alt: "Mme Yoshida (lunettes de soleil, parapluie), le professeur (cartable), M. Tanaka (sac « SPORT »).",
-          pages: [19],
-        },
+        illustration: OWNERS_SCENE,
         source: pdf([19]),
       },
       {

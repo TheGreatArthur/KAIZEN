@@ -70,13 +70,10 @@ export function ExamSession({ exam, lessonId, lessonTitle, pool }: Props) {
         <h2 id="exam-heading" ref={heading} tabIndex={-1} className="text-xl font-bold">
           Micro-examen
         </h2>
-        <ul className="list-disc pl-5 text-sm">
-          <li>
-            {exam.questionCount} questions tirées parmi {exam.questionIds.length}, dont au moins une application nouvelle.
-          </li>
-          <li>Les corrections s&apos;affichent à la fin seulement.</li>
-          <li>Seuil de réussite : {threshold} % (modifiable dans les paramètres).</li>
-          <li>L&apos;entraînement préalable n&apos;est pas obligatoire.</li>
+        <ul className="flex flex-wrap gap-2 text-sm">
+          <li className="chip">{exam.questionCount} questions</li>
+          <li className="chip">Corrigé à la fin</li>
+          <li className="chip">Réussite à {threshold} %</li>
         </ul>
         {attempts.length > 0 && (
           <p className="text-sm">

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Révisions" };
 export default function ReviewPage() {
   return (
     <>
-      <PageHeader title="Révisions" subtitle="Erreurs d'exercices et d'examens, vocabulaire, grammaire et kana, par répétition espacée." />
+      <PageHeader title="Révisions" subtitle="Vos erreurs reviennent au bon moment." />
       <ReviewSession />
     </>
   );

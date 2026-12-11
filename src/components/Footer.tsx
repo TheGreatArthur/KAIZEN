@@ -1,18 +1,21 @@
 export function Footer() {
+  const link = "underline decoration-line underline-offset-2 hover:text-ink";
   return (
-    <footer className="border-t border-line py-6 text-sm text-muted">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:justify-between sm:px-6">
-        <p>Kaizen (改善) : s&apos;améliorer un peu chaque jour.</p>
+    <footer className="py-8 text-xs text-faint">
+      <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 sm:flex-row sm:justify-between sm:px-6">
         <p>
-          Tracés des caractères :{" "}
-          <a className="underline underline-offset-2 hover:text-ink" href="https://kanjivg.tagaini.net/" target="_blank" rel="noreferrer">
+          Kaizen <span lang="ja">改善</span> · un peu mieux chaque jour
+        </p>
+        <p>
+          Tracés{" "}
+          <a className={link} href="https://kanjivg.tagaini.net/" target="_blank" rel="noreferrer">
             KanjiVG
           </a>{" "}
-          © Ulrich Apel, licence{" "}
-          <a className="underline underline-offset-2 hover:text-ink" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
-            CC BY-SA 3.0
-          </a>
-          .
+          (CC BY-SA 3.0) · Dessins{" "}
+          <a className={link} href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noreferrer">
+            Fluent Emoji
+          </a>{" "}
+          (MIT)
         </p>
       </div>
     </footer>

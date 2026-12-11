@@ -1,11 +1,14 @@
 import { timeReading } from "@/lib/japanese/numbers";
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-06";
 
 type T = [number, number];
 const t = ([h, m]: T) => timeReading(h, m);
 const hhmm = ([h, m]: T) => `${h}:${String(m).padStart(2, "0")}`;
+
+/** Drawing of each activity of the p31 exercise, in order. */
+const ACTIVITY_DRAWINGS = ["rice", "school", "speaking", "telephone", "coffee", "headphone", "open-book", "envelope", "tv", "memo", "bed"];
 
 /** PDF p31 exercise 2. */
 const SCHEDULE: [n: number, question: string, object: string, verb: string, french: string, from: T, to?: T][] = [
@@ -29,11 +32,12 @@ const scheduleExercises: ExerciseDraft[] = SCHEDULE.map(([n, question, object, v
   open: false,
   instruction: `Répondez avec l'heure indiquée (${french}) : ${to ? `${hhmm(from)} ~ ${hhmm(to)}` : hhmm(from)}.`,
   prompt: question,
-  illustration: {
-    src: "/illustrations/p31-journee.jpg",
-    alt: "Illustrations des activités de la journée (réveil, repas, école, téléphone, café, musique, lecture, lettre, télévision, devoirs, coucher).",
-    pages: [31],
-  },
+  illustration: tiles(
+    `${french} : ${to ? `${hhmm(from)} ~ ${hhmm(to)}` : hhmm(from)}`,
+    [tile(ACTIVITY_DRAWINGS[n - 1], undefined, french, { clock: hhmm(from) }), ...(to ? [tile([], undefined, "jusqu'à", { clock: hhmm(to) })] : [])],
+    [31],
+    "row",
+  ),
   correction: {
     acceptedAnswers: [to ? `${t(from)}から${t(to)}まで(${object})${verb}` : `${t(from)}に(${object})${verb}`],
     explanation: to
@@ -164,6 +168,11 @@ const dialogueFillExercises: ExerciseDraft[] = DIALOGUE_FILL.flatMap(([n, templa
 ]);
 
 /** PDF p35 exercise 5. */
+const SATOU_DRAWINGS = [["alarm"], ["walking", "office"], ["office-worker", "telephone"], ["house"], ["open-book", "night"], ["bed"]];
+const SATOU_CLOCKS = ["6:00", "8:00", "9:00", "10:00", undefined, "12:00"];
+
+const satouTile = (i: number) => tile(SATOU_DRAWINGS[i], undefined, undefined, { n: i + 1, clock: SATOU_CLOCKS[i] });
+
 const PICTURES: [n: number, template: string, verb: string, french: string][] = [
   [1, "あさ６じに{{0}}。", "おきます", "se lever"],
   [2, "８じに かいしゃへ{{0}}。", "いきます", "aller"],
@@ -177,11 +186,7 @@ const pictureExercises: ExerciseDraft[] = PICTURES.map(([n, template, verb, fren
   id: `l06-ex-5-5-${n}`,
   type: "fill",
   instruction: "Regardez l'image et complétez avec le verbe qui convient (forme -masu).",
-  illustration: {
-    src: "/illustrations/p35-satou.jpg",
-    alt: "Six images de la journée de M. Satô : réveil à 6 h, marche vers le bureau, travail au téléphone, retour à la maison, lecture le soir, coucher à minuit.",
-    pages: [35],
-  },
+  illustration: tiles(`Image ${n} de la journée de M. Satô.`, [satouTile(n - 1)], [35], "row"),
   template,
   blanks: [{ accepted: [verb] }],
   correction: { acceptedAnswers: [verb], explanation: `Image ${n} : ${french} → ${verb}.` },
@@ -403,7 +408,11 @@ export const lecon06: LessonModuleInput = {
         id: "illustration-journee",
         kind: "illustration",
         title: "2. れんしゅう",
-        illustration: { src: "/illustrations/p31-journee.jpg", alt: "Illustrations des activités de la journée avec les heures de l'exercice.", pages: [31] },
+        illustration: tiles(
+          "Les activités de l'exercice et leur heure.",
+          SCHEDULE.map(([n, , , verb, french, from]) => tile(ACTIVITY_DRAWINGS[n - 1], verb, french, { clock: hhmm(from), n })),
+          [31],
+        ),
         source: pdf([31]),
       },
       {
@@ -557,7 +566,11 @@ export const lecon06: LessonModuleInput = {
         id: "satou",
         kind: "illustration",
         title: "5. La journée de M. Satô",
-        illustration: { src: "/illustrations/p35-satou.jpg", alt: "Six images de la journée de M. Satô.", pages: [35] },
+        illustration: tiles(
+          "Six images de la journée de M. Satô : lever à 6 h, départ au bureau, travail, retour à la maison, lecture le soir, coucher à minuit.",
+          PICTURES.map((_, i) => satouTile(i)),
+          [35],
+        ),
         source: pdf([35]),
       },
       {

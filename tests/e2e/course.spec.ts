@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("read a lesson, practise with right and wrong answers, see corrections", async ({ page }) => {
   await page.goto("/cours");
   await page.locator('a[href="/cours/lecon-01"]').click();
-  await expect(page.getByRole("heading", { level: 1, name: /Leçon 1 : Présentation/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Présentation/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Objectifs/ })).toBeVisible();
 
   await page

@@ -1,4 +1,4 @@
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-10";
 
@@ -325,14 +325,23 @@ export const lecon10: LessonModuleInput = {
         id: "illustration",
         kind: "illustration",
         title: "Contrastes",
-        illustration: { src: "/illustrations/p52-contrastes.jpg", alt: "Un gros homme et un petit homme ; une rue bruyante et un jardin calme.", pages: [52] },
+        illustration: tiles(
+          "Un grand homme et un petit homme ; une rue bruyante et un jardin calme.",
+          [
+            tile("man", "おおきい", "grand"),
+            tile("child", "ちいさい", "petit"),
+            tile(["city", "loud"], "うるさい", "bruyant"),
+            tile(["park", "muted"], "しずか", "calme"),
+          ],
+          [52],
+          "pairs",
+        ),
         source: pdf([52]),
       },
       {
         id: "tableau-i",
         kind: "table",
         title: "1. Adjectifs en -i",
-        caption: "Le PDF laisse les formes négatives à compléter : elles sont proposées en exercice.",
         columns: ["Affirmatif", "Négatif", "Traduction"],
         rows: [["おおきいです", "おおきくないです", "grand"], ...I_TABLE.map(([adj, fr]) => [`${adj}です`, adj === "いい" ? "よくないです *" : "…", fr])],
         source: pdf([52]),

@@ -1,12 +1,13 @@
-import { forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "salutations";
 
-const situation = (id: string, prompt: string, answer: string, explanation: string, exam = false) => ({
+const situation = (id: string, prompt: string, answer: string, explanation: string, exam = false, drawings: string[] = []) => ({
   id,
   type: "choice" as const,
-  instruction: "Que dites-vous dans cette situation ?",
+  instruction: "Que dites-vous ?",
   prompt,
+  ...(drawings.length ? { illustration: tiles(prompt, [tile(drawings)], [7], "row") } : {}),
   choices: ["おはようございます", "こんにちは", "こんばんは", "さようなら", "おやすみなさい"],
   correction: { acceptedAnswers: [answer], explanation },
   conceptIds: ["sa-greetings"],
@@ -21,22 +22,37 @@ const exercises = forLesson(L, [
     "Le matin, vous croisez un voisin devant l'immeuble.",
     "おはようございます",
     "おはようございます [ohayô gozaimasu] : « bonjour » le matin.",
+    false,
+    ["sunrise", "man"],
   ),
   situation(
     "sa-ex-afternoon",
     "L'après-midi, vous rencontrez une voisine qui promène son chien.",
     "こんにちは",
     "こんにちは [konnichiwa] : « bonjour » dans la journée.",
+    false,
+    ["sun", "woman", "dog-full"],
   ),
-  situation("sa-ex-evening", "Le soir, en rentrant du travail, vous saluez une voisine.", "こんばんは", "こんばんは [konbanwa] : « bonsoir »."),
-  situation("sa-ex-goodbye", "Des enfants se quittent à la sortie du parc.", "さようなら", "さようなら [sayônara] : « au revoir »."),
-  situation("sa-ex-night", "Vous allez vous coucher et dites bonne nuit à votre famille.", "おやすみなさい", "おやすみなさい [oyasuminasai] : « bonne nuit »."),
+  situation("sa-ex-evening", "Le soir, en rentrant du travail, vous saluez une voisine.", "こんばんは", "こんばんは [konbanwa] : « bonsoir ».", false, [
+    "night",
+    "office-worker-woman",
+  ]),
+  situation("sa-ex-goodbye", "Des enfants se quittent à la sortie du parc.", "さようなら", "さようなら [sayônara] : « au revoir ».", false, ["wave", "child"]),
+  situation(
+    "sa-ex-night",
+    "Vous allez vous coucher et dites bonne nuit à votre famille.",
+    "おやすみなさい",
+    "おやすみなさい [oyasuminasai] : « bonne nuit ».",
+    false,
+    ["moon", "bed"],
+  ),
   situation(
     "sa-ex-exam-office",
     "À 8 h 30, vous arrivez au bureau et saluez vos collègues.",
     "おはようございます",
     "8 h 30 est le matin : on dit おはようございます, pas こんにちは.",
     true,
+    ["office", "office-worker"],
   ),
   situation(
     "sa-ex-exam-station",
@@ -44,6 +60,7 @@ const exercises = forLesson(L, [
     "こんばんは",
     "À 21 h, on salue avec こんばんは (bonsoir). おやすみなさい se dit au moment d'aller dormir.",
     true,
+    ["station", "night"],
   ),
   {
     id: "sa-ex-konnichiwa-spelling",
@@ -141,19 +158,23 @@ export const salutations: LessonModuleInput = {
         id: "scenes",
         kind: "illustration",
         title: "Les cinq salutations",
-        illustration: {
-          src: "/illustrations/p07-salutations.jpg",
-          alt: "Cinq scènes : deux hommes se croisent le matin ; une femme et un enfant saluent une voisine l'après-midi ; deux mères et leurs enfants se disent au revoir ; un homme rentre le soir ; deux personnes se souhaitent bonne nuit.",
-          caption: "Page 7 du cours.",
-          pages: [7],
-        },
+        illustration: tiles(
+          "Cinq moments de la journée : le matin, l'après-midi, le soir, au moment de se quitter, au moment d'aller dormir.",
+          [
+            tile("sunrise", "おはようございます", "le matin"),
+            tile("sun", "こんにちは", "dans la journée"),
+            tile("night", "こんばんは", "le soir"),
+            tile("wave", "さようなら", "au revoir"),
+            tile(["moon", "bed"], "おやすみなさい", "bonne nuit"),
+          ],
+          [7],
+        ),
         source: pdf([7]),
       },
       {
         id: "liste",
         kind: "table",
         title: "Quand dire quoi ?",
-        caption: "Le PDF ne donne ces salutations qu'en romaji ; l'orthographe en hiragana est ajoutée par l'application.",
         columns: ["Romaji (PDF)", "Hiragana", "Sens", "Moment"],
         rows: [
           ["ohayôgozaimasu", "おはようございます", "Bonjour", "le matin"],

@@ -46,7 +46,7 @@ export function KanaTable({ script }: { script: KanaScript }) {
           </div>
         </section>
       ))}
-      <p className="text-xs text-muted">• étudié · ✓ maîtrisé (3 bonnes réponses d&apos;affilée en lecture et en écriture).</p>
+      <p className="text-xs text-muted">• étudié · ✓ maîtrisé</p>
     </div>
   );
 }

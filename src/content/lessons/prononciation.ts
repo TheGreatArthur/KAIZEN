@@ -331,7 +331,7 @@ export const prononciation: LessonModuleInput = {
         id: "voyelles",
         kind: "table",
         title: "1. Les voyelles",
-        caption: "Prononciation des cinq voyelles japonaises (p1).",
+        caption: "Prononciation des cinq voyelles japonaises.",
         columns: ["Kana", "Romaji", "Se prononce comme…"],
         rows: [
           ["あ", "a", "« ami »"],

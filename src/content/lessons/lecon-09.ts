@@ -1,35 +1,33 @@
 import { tsuCounter } from "@/lib/japanese/numbers";
-import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp } from "../helpers";
+import { type ExerciseDraft, forLesson, type LessonModuleInput, pdf, supp, tile, tiles } from "../helpers";
 
 const L = "lecon-09";
 
-/** Pairs deduced from the illustrations of p48 (no printed text). */
-const OPPOSITES: [a: string, b: string, scene: string][] = [
-  ["ひろい", "せまい", "une pièce spacieuse / une pièce étroite"],
-  ["あつい", "さむい", "un chien au soleil / un chat qui grelotte"],
-  ["おおきい", "ちいさい", "un grand homme / un petit homme"],
-  ["あたらしい", "ふるい", "un parapluie neuf / un parapluie abîmé"],
-  ["ながい", "みじかい", "une longue carotte / une carotte courte"],
-  ["くらい", "あかるい", "une bougie seule / un chandelier éclatant"],
-  ["たかい", "やすい", "un tableau très cher / un manteau bon marché"],
-  ["おもい", "かるい", "une boîte lourde / une boîte légère"],
-  ["うるさい", "しずかな", "une rue bruyante / un jardin calme"],
-  ["わるい", "いい", "une copie notée 2/20 / une copie notée 20/20"],
-  ["きれいな", "きたない", "des toilettes propres / des toilettes sales"],
+/** Pairs deduced from the illustrations of p48 (no printed text), redrawn with one drawing set per side. */
+const OPPOSITES: [a: string, b: string, scene: string, left: string[], right: string[]][] = [
+  ["ひろい", "せまい", "une pièce spacieuse / une pièce étroite", ["house-garden"], ["hut"]],
+  ["あつい", "さむい", "un chien au soleil / un chat qui grelotte", ["dog", "hot"], ["cat", "cold"]],
+  ["おおきい", "ちいさい", "un grand homme / un petit homme", ["man"], ["child"]],
+  ["あたらしい", "ふるい", "un parapluie neuf / un parapluie abîmé", ["umbrella-open", "sparkles"], ["umbrella"]],
+  ["ながい", "みじかい", "une longue carotte / une carotte courte", ["carrot", "carrot", "carrot"], ["carrot"]],
+  ["くらい", "あかるい", "une bougie seule / un chandelier éclatant", ["candle"], ["bulb", "sparkles"]],
+  ["たかい", "やすい", "un tableau très cher / un manteau bon marché", ["framed", "money-bag"], ["coat", "coin"]],
+  ["おもい", "かるい", "une boîte lourde / une boîte légère", ["person-lifting"], ["feather"]],
+  ["うるさい", "しずかな", "une rue bruyante / un jardin calme", ["city", "loud"], ["park", "muted"]],
+  ["わるい", "いい", "une copie notée 2/20 / une copie notée 20/20", ["thumbs-down"], ["thumbs-up"]],
+  ["きれいな", "きたない", "des toilettes propres / des toilettes sales", ["toilet", "sparkles"], ["toilet", "nauseated"]],
 ];
 
-const oppositeExercises: ExerciseDraft[] = OPPOSITES.map(([a, b, scene], i) => ({
+const pairTiles = (alt: string, left: string[], right: string[], ja: [string, string]) => tiles(alt, [tile(left, ja[0]), tile(right, ja[1])], [48], "pairs");
+
+const oppositeExercises: ExerciseDraft[] = OPPOSITES.map(([a, b, scene, left, right], i) => ({
   id: `l09-ex-3-${i + 1}`,
   type: "text",
   answerKind: "japanese",
   open: false,
-  instruction: `Image : ${scene}. Donnez l'adjectif contraire.`,
+  instruction: "Donnez l'adjectif contraire.",
   prompt: a,
-  illustration: {
-    src: "/illustrations/p48-contraires.jpg",
-    alt: "Planche de 11 paires d'illustrations contrastées (spacieux/étroit, chaud/froid, grand/petit, neuf/vieux, long/court, sombre/clair, cher/bon marché, lourd/léger, bruyant/calme, mauvais/bon, propre/sale).",
-    pages: [48],
-  },
+  illustration: pairTiles(`${scene[0].toUpperCase()}${scene.slice(1)}.`, left, right, [a, "？"]),
   correction: {
     acceptedAnswers: [b.endsWith("な") ? `${b.slice(0, -1)}(な)` : b],
     explanation: `${a} ↔ ${b}.`,
@@ -102,7 +100,18 @@ const HOMEWORK: [n: number, adj: string, noun: string, nounFr: string, other?: s
   [10, "きれいな", "はな", "fleur"],
 ];
 
-const ARTICLE: Record<string, string> = { "maison": "une", "appareil photo": "un", "viande": "de la", "film": "un", "poisson": "un", "mandarine": "une", "pomme": "une", "sac": "un", "télévision": "une", "fleur": "une" };
+const ARTICLE: Record<string, string> = {
+  maison: "une",
+  "appareil photo": "un",
+  viande: "de la",
+  film: "un",
+  poisson: "un",
+  mandarine: "une",
+  pomme: "une",
+  sac: "un",
+  télévision: "une",
+  fleur: "une",
+};
 
 const stem = (adj: string) => (adj.endsWith("な") ? adj.slice(0, -1) : adj);
 
@@ -353,11 +362,16 @@ export const lecon09: LessonModuleInput = {
         id: "illustration",
         kind: "illustration",
         title: "おおきい うち",
-        illustration: {
-          src: "/illustrations/p46-contrastes.jpg",
-          alt: "Une route de campagne avec une maison, des immeubles, un train rapide et une tortue.",
-          pages: [46],
-        },
+        illustration: tiles(
+          "Une maison, des immeubles, un train rapide et une tortue.",
+          [
+            tile("house", "おおきい うち", "une grande maison"),
+            tile("city", undefined, "des immeubles"),
+            tile("train", undefined, "un train rapide"),
+            tile("turtle", undefined, "une tortue"),
+          ],
+          [46],
+        ),
         source: pdf([46]),
       },
       {
@@ -415,7 +429,12 @@ export const lecon09: LessonModuleInput = {
         id: "contraires",
         kind: "illustration",
         title: "3. れんしゅう : les contraires",
-        illustration: { src: "/illustrations/p48-contraires.jpg", alt: "Onze paires d'illustrations contrastées.", pages: [48] },
+        illustration: tiles(
+          "Onze paires de contraires.",
+          OPPOSITES.flatMap(([a, b, , left, right]) => [tile(left, a), tile(right, b)]),
+          [48],
+          "pairs",
+        ),
         source: pdf([48]),
       },
       {
