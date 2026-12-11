@@ -546,9 +546,42 @@
       "vocab-pr-koori",
       "vocab-pr-toori"
     ],
-    "4": [],
-    "5": [],
-    "6": [],
+    "4": [
+      "lecon-11",
+      "lecon-12",
+      "lecon-13",
+      "lecon-14",
+      "lecon-15",
+      "lecon-16",
+      "lecon-17",
+      "lecon-18",
+      "lecon-19",
+      "lecon-20"
+    ],
+    "5": [
+      "lecon-11",
+      "lecon-12",
+      "lecon-13",
+      "lecon-14",
+      "lecon-15",
+      "lecon-16",
+      "lecon-17",
+      "lecon-18",
+      "lecon-19",
+      "lecon-20"
+    ],
+    "6": [
+      "lecon-11",
+      "lecon-12",
+      "lecon-13",
+      "lecon-14",
+      "lecon-15",
+      "lecon-16",
+      "lecon-17",
+      "lecon-18",
+      "lecon-19",
+      "lecon-20"
+    ],
     "7": [
       "salutations#scenes",
       "salutations#liste",
@@ -1732,11 +1765,7 @@
       "vocab-l10-saifu"
     ]
   },
-  "uncoveredPages": [
-    4,
-    5,
-    6
-  ],
+  "uncoveredPages": [],
   "entries": [
     {
       "id": "prononciation",

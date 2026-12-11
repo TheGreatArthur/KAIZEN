@@ -5,8 +5,7 @@ import { composeGlyph } from "@/features/kana/handwriting/glyph";
 import { matchStrokes, resample, strokeLength, type Stroke } from "@/features/kana/handwriting/strokeMatcher";
 import { pathToPoints } from "@/features/kana/handwriting/svgPath";
 
-const glyph = (...files: string[]) =>
-  composeGlyph(files.map((f) => readFileSync(join(process.cwd(), "public/kanjivg", f), "utf8")));
+const glyph = (...files: string[]) => composeGlyph(files.map((f) => readFileSync(join(process.cwd(), "public/kanjivg", f), "utf8")));
 
 /** Deterministic pseudo-random jitter to simulate a hand-drawn stroke. */
 function wobble(stroke: Stroke, amplitude: number, seed = 1): Stroke {
@@ -37,7 +36,11 @@ describe("svg path parsing", () => {
 
 describe("resample", () => {
   it("returns evenly spaced points preserving endpoints", () => {
-    const line: Stroke = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 100, y: 0 }];
+    const line: Stroke = [
+      { x: 0, y: 0 },
+      { x: 10, y: 0 },
+      { x: 100, y: 0 },
+    ];
     const r = resample(line, 11);
     expect(r).toHaveLength(11);
     expect(r[0]).toEqual({ x: 0, y: 0 });
@@ -60,7 +63,13 @@ describe("matchStrokes", () => {
   });
 
   it("accepts a slightly shaky, slightly shifted drawing", () => {
-    const drawn = A.map((s, i) => wobble(s.map((p) => ({ x: p.x + 4, y: p.y - 3 })), 2, i + 1));
+    const drawn = A.map((s, i) =>
+      wobble(
+        s.map((p) => ({ x: p.x + 4, y: p.y - 3 })),
+        2,
+        i + 1,
+      ),
+    );
     const r = matchStrokes(drawn, A, "normal");
     expect(r.passed).toBe(true);
     expect(r.score).toBeGreaterThan(80);
@@ -81,7 +90,10 @@ describe("matchStrokes", () => {
   });
 
   it("flags out-of-shape strokes and penalises missing or extra strokes", () => {
-    const scribble: Stroke = [{ x: 10, y: 100 }, { x: 100, y: 95 }];
+    const scribble: Stroke = [
+      { x: 10, y: 100 },
+      { x: 100, y: 95 },
+    ];
     const wrong = matchStrokes([A[0], scribble, A[2]], A);
     expect(wrong.strokes[1].status).toBe("wrong");
 
@@ -99,8 +111,6 @@ describe("matchStrokes", () => {
     const easy = matchStrokes(drawn, A, "easy");
     const strict = matchStrokes(drawn, A, "strict");
     expect(easy.score).toBeGreaterThan(strict.score);
-    expect(easy.strokes.filter((s) => s.status === "correct").length).toBeGreaterThanOrEqual(
-      strict.strokes.filter((s) => s.status === "correct").length,
-    );
+    expect(easy.strokes.filter((s) => s.status === "correct").length).toBeGreaterThanOrEqual(strict.strokes.filter((s) => s.status === "correct").length);
   });
 });

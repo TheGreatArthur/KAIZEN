@@ -14,12 +14,7 @@ export interface ChoiceQuestion {
  * first (what the learner is studying), then from `pool` when the selection is too small.
  * Characters sharing a romaji (ぢ/じ, づ/ず) are never offered together.
  */
-export function buildChoiceQuestions(
-  selection: Character[],
-  pool: Character[],
-  size = 4,
-  random: () => number = Math.random,
-): ChoiceQuestion[] {
+export function buildChoiceQuestions(selection: Character[], pool: Character[], size = 4, random: () => number = Math.random): ChoiceQuestion[] {
   return shuffle(selection, random).map((character) => {
     const sameSound = (c: Character) => c.romaji.some((r) => character.romaji.includes(r));
     const candidates = [...shuffle(selection, random), ...shuffle(pool, random)].filter((c) => c.id !== character.id && !sameSound(c));

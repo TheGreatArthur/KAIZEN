@@ -70,7 +70,10 @@ export function migrateFromV1(store: KeyValueStore, now: Date): Progress | null 
     .slice(-100);
 
   for (const script of ["hiragana", "katakana"] as const) {
-    for (const [v1, v2] of [["reading", "reading"], ["calligraphy", "writing"]] as const) {
+    for (const [v1, v2] of [
+      ["reading", "reading"],
+      ["calligraphy", "writing"],
+    ] as const) {
       const rows = readJson(store, `${V1_PREFIX}:selection:${script}:${v1}`);
       if (Array.isArray(rows)) p.preferences.kanaSelection[`${script}:${v2}`] = rows.filter((r) => typeof r === "string");
     }

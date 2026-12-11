@@ -98,7 +98,7 @@ export function KanaSelector({ groups, selected, onChange, startLabel, onStart, 
       })}
 
       {/* Floating action bar: controls float above the content, always within thumb reach. */}
-      <div className="sticky bottom-3 z-20 sm:bottom-5">
+      <div className="sticky bottom-[calc(4.25rem+var(--safe-bottom))] z-20 md:bottom-5">
         <div className="card mx-auto flex max-w-3xl flex-wrap items-center gap-2 rounded-[1.75rem] p-2 pl-2 sm:flex-nowrap sm:gap-3 sm:rounded-full">
           <button
             type="button"
@@ -121,12 +121,7 @@ export function KanaSelector({ groups, selected, onChange, startLabel, onStart, 
             )}
           </p>
           {options}
-          <button
-            type="button"
-            onClick={onStart}
-            disabled={count === 0}
-            className="btn-primary w-full shrink-0  font-semibold sm:w-auto"
-          >
+          <button type="button" onClick={onStart} disabled={count === 0} className="btn-primary w-full shrink-0  font-semibold sm:w-auto">
             {startLabel}
           </button>
         </div>

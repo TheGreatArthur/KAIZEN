@@ -18,7 +18,11 @@ export default async function ExercisesPage({ params }: PageProps<"/cours/[lesso
   if (lesson.status !== "available" || practice.length === 0) notFound();
   return (
     <>
-      <PageHeader title={`Exercices : ${lesson.title}`} subtitle="La correction s'affiche après chaque réponse." back={{ href: `/cours/${lesson.id}`, label: `← ${lesson.title}` }} />
+      <PageHeader
+        title={`Exercices : ${lesson.title}`}
+        subtitle="La correction s'affiche après chaque réponse."
+        back={{ href: `/cours/${lesson.id}`, label: `← ${lesson.title}` }}
+      />
       <PracticeSession lessonId={lesson.id} lessonTitle={lesson.title} exercises={practice} examHref={lesson.examId ? `/cours/${lesson.id}/examen` : null} />
     </>
   );

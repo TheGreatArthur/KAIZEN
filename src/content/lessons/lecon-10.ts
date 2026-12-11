@@ -119,7 +119,9 @@ const ex2Exercises: ExerciseDraft[] = EX2.map(([n, noun, adj, nounFr]) => {
       { speaker: "R2", cue: "Répondez : non, pas tellement.", accepted: [`いいえ(、)あまり${negativeOf(adj)}`] },
     ],
     correction: {
-      acceptedAnswers: [`${subject}は、${plain(adj)}ですか。／はい、とても ${plain(adj)}です。／いいえ、あまり ${negativeOf(adj).replace(/\[([^|]+)\|[^\]]+\]/, "$1")}。`],
+      acceptedAnswers: [
+        `${subject}は、${plain(adj)}ですか。／はい、とても ${plain(adj)}です。／いいえ、あまり ${negativeOf(adj).replace(/\[([^|]+)\|[^\]]+\]/, "$1")}。`,
+      ],
       explanation: "とても = très (phrase affirmative) ; あまり = pas tellement (toujours avec une négation).",
       rule: adj.endsWith("な") ? "adj. -na : では ありません." : "adj. -i : -くないです.",
     },
@@ -152,7 +154,15 @@ const homeworkExercises: ExerciseDraft[] = HOMEWORK.map(([n, noun, adj, opposite
     instruction: `Répondez « non, pas tellement… », puis donnez le contraire (${fr}).`,
     prompt: `${noun.startsWith("あ") ? noun : `この ${noun}`}は、${adj}ですか。`,
     glossary:
-      n === 1 ? [{ japanese: "えき", french: "gare" }] : n === 5 ? [{ japanese: "かわ", french: "rivière" }] : n === 7 ? [{ japanese: "さいふ", french: "portefeuille" }] : n === 6 ? [{ japanese: "なつ", french: "été" }] : [],
+      n === 1
+        ? [{ japanese: "えき", french: "gare" }]
+        : n === 5
+          ? [{ japanese: "かわ", french: "rivière" }]
+          : n === 7
+            ? [{ japanese: "さいふ", french: "portefeuille" }]
+            : n === 6
+              ? [{ japanese: "なつ", french: "été" }]
+              : [],
     correction: {
       acceptedAnswers: [`いいえ(、)あまり(${prefix})${negativeOf(lastWord)}(。)${opposite}です`],
       explanation: `いいえ、あまり ${negativeOf(lastWord).replace(/\[([^|]+)\|[^\]]+\]/, "$1")}。${opposite}です。`,
@@ -221,7 +231,10 @@ const exercises = forLesson(L, [
     type: "choice",
     instruction: "Quelle phrase est correcte ?",
     choices: ["この カメラは、あまり おおきいです。", "この カメラは、あまり おおきくないです。", "この カメラは、とても おおきくないです。"],
-    correction: { acceptedAnswers: ["この カメラは、あまり おおきくないです。"], explanation: "あまり s'emploie avec une forme négative ; とても avec une forme affirmative." },
+    correction: {
+      acceptedAnswers: ["この カメラは、あまり おおきくないです。"],
+      explanation: "あまり s'emploie avec une forme négative ; とても avec une forme affirmative.",
+    },
     conceptIds: ["l10-totemo-amari"],
     difficulty: 2,
     source: pdf([54], "L10-2-ex2"),
@@ -232,7 +245,10 @@ const exercises = forLesson(L, [
     type: "choice",
     instruction: "Vous n'avez pas compris. Que dites-vous (comme François dans le dialogue) ?",
     choices: ["わかりませんでした。もう１ど いってください。", "いいえ、だめです。", "ちょっと みせて ください。"],
-    correction: { acceptedAnswers: ["わかりませんでした。もう１ど いってください。"], explanation: "わかりませんでした = je n'ai pas compris ; もう１ど いってください = répétez, s'il vous plaît." },
+    correction: {
+      acceptedAnswers: ["わかりませんでした。もう１ど いってください。"],
+      explanation: "わかりませんでした = je n'ai pas compris ; もう１ど いってください = répétez, s'il vous plaît.",
+    },
     conceptIds: ["l10-time-markers"],
     difficulty: 1,
     source: pdf([55], "L10-3"),
@@ -297,11 +313,7 @@ export const lecon10: LessonModuleInput = {
         id: "regle",
         kind: "grammar",
         title: "L'adjectif négatif au présent",
-        rules: [
-          "(nom) は (adjectif en -na, sans な) では ありません.",
-          "(nom) は (adjectif en -i, sans い) くないです.",
-          "ない = forme de la négation.",
-        ],
+        rules: ["(nom) は (adjectif en -na, sans な) では ありません.", "(nom) は (adjectif en -i, sans い) くないです.", "ない = forme de la négation."],
         examples: [
           { japanese: "あたらしい かさ", romaji: "Atarashii kasa", french: "Un parapluie neuf." },
           { japanese: "この かさは、あたらしいです。", romaji: "Kono kasa wa atarashii desu.", french: "Ce parapluie est neuf." },
@@ -330,7 +342,13 @@ export const lecon10: LessonModuleInput = {
         kind: "table",
         title: "Adjectifs en -na",
         columns: ["Affirmatif", "Négatif", "Traduction"],
-        rows: [["げんきです", "げんきでは ありません", "en forme"], ["べんりです", "べんりでは ありません", "pratique, commode"], ["ふべんです", "ふべんでは ありません", "pas pratique"], ["しずかです", "…", "calme, tranquille"], ["かんたんです", "…", "facile, simple"]],
+        rows: [
+          ["げんきです", "げんきでは ありません", "en forme"],
+          ["べんりです", "べんりでは ありません", "pratique, commode"],
+          ["ふべんです", "ふべんでは ありません", "pas pratique"],
+          ["しずかです", "…", "calme, tranquille"],
+          ["かんたんです", "…", "facile, simple"],
+        ],
         source: pdf([53]),
       },
       {
@@ -349,9 +367,19 @@ export const lecon10: LessonModuleInput = {
         kind: "dialogue",
         title: "2. れんしゅう : exemples",
         lines: [
-          { speaker: "Q", japanese: "これは、おおきいカメラ ですね。", romaji: "Kore wa ôkii kamera desu ne.", french: "C'est un grand appareil photo, n'est-ce pas ?" },
+          {
+            speaker: "Q",
+            japanese: "これは、おおきいカメラ ですね。",
+            romaji: "Kore wa ôkii kamera desu ne.",
+            french: "C'est un grand appareil photo, n'est-ce pas ?",
+          },
           { speaker: "R1", japanese: "はい、おおきいカメラです。", romaji: "Hai, ôkii kamera desu.", french: "Oui, c'est un grand appareil." },
-          { speaker: "R2", japanese: "いいえ、おおきいカメラではありません。", romaji: "Iie, ôkii kamera dewa arimasen.", french: "Non, ce n'est pas un grand appareil." },
+          {
+            speaker: "R2",
+            japanese: "いいえ、おおきいカメラではありません。",
+            romaji: "Iie, ôkii kamera dewa arimasen.",
+            french: "Non, ce n'est pas un grand appareil.",
+          },
           { speaker: "Q", japanese: "このカメラは、おおきい ですか。", romaji: "Kono kamera wa ôkii desu ka.", french: "Cet appareil est-il grand ?" },
           { speaker: "R1", japanese: "はい、とても おおきいです。", romaji: "Hai, totemo ôkii desu.", french: "Oui, très grand." },
           { speaker: "R2", japanese: "いいえ、あまり おおきくないです。", romaji: "Iie, amari ôkikunai desu.", french: "Non, pas tellement." },
@@ -362,7 +390,26 @@ export const lecon10: LessonModuleInput = {
         id: "vocabulaire",
         kind: "vocabulary",
         title: "3. たんご : vocabulaire",
-        vocabularyIds: ["l10-mouichido", "l10-ittekudasai", "l10-gurai", "l10-chotto", "l10-dame", "l10-tokorode", "l10-taishikan", "l10-paatii", "l10-minatoku", "l10-ku", "l10-nai", "l10-amari", "l10-totemo", "l10-heya", "l10-mondai", "l10-shitsumon", "l10-eiga", "l10-kouen"],
+        vocabularyIds: [
+          "l10-mouichido",
+          "l10-ittekudasai",
+          "l10-gurai",
+          "l10-chotto",
+          "l10-dame",
+          "l10-tokorode",
+          "l10-taishikan",
+          "l10-paatii",
+          "l10-minatoku",
+          "l10-ku",
+          "l10-nai",
+          "l10-amari",
+          "l10-totemo",
+          "l10-heya",
+          "l10-mondai",
+          "l10-shitsumon",
+          "l10-eiga",
+          "l10-kouen",
+        ],
         source: pdf([53, 54]),
       },
       {
@@ -370,22 +417,77 @@ export const lecon10: LessonModuleInput = {
         kind: "dialogue",
         title: "フランスたいしかんの パーティーは、いつですか",
         lines: [
-          { speaker: "ゆうこ", japanese: "そのスーツは、あたらしいスーツ ですか。", romaji: "Sono sûtsu wa atarashii sûtsu desu ka.", french: "Ce costume, il est neuf ?" },
-          { speaker: "フランソワ", japanese: "いいえ、あたらしくない です。ふるい です。", romaji: "Iie, atarashiku nai desu. Furui desu.", french: "Non, il n'est pas neuf. Il est vieux." },
-          { speaker: "ゆうこ", japanese: "そのとけいは、とても きれい ですね。", romaji: "Sono tokei wa totemo kirei desu ne.", french: "Cette montre est très belle !" },
-          { speaker: "フランソワ", japanese: "わかりませんでした。もう１ど いってください。", romaji: "Wakarimasen deshita. Mô 1 do itte kudasai.", french: "Je n'ai pas compris. Répétez, s'il vous plaît." },
+          {
+            speaker: "ゆうこ",
+            japanese: "そのスーツは、あたらしいスーツ ですか。",
+            romaji: "Sono sûtsu wa atarashii sûtsu desu ka.",
+            french: "Ce costume, il est neuf ?",
+          },
+          {
+            speaker: "フランソワ",
+            japanese: "いいえ、あたらしくない です。ふるい です。",
+            romaji: "Iie, atarashiku nai desu. Furui desu.",
+            french: "Non, il n'est pas neuf. Il est vieux.",
+          },
+          {
+            speaker: "ゆうこ",
+            japanese: "そのとけいは、とても きれい ですね。",
+            romaji: "Sono tokei wa totemo kirei desu ne.",
+            french: "Cette montre est très belle !",
+          },
+          {
+            speaker: "フランソワ",
+            japanese: "わかりませんでした。もう１ど いってください。",
+            romaji: "Wakarimasen deshita. Mô 1 do itte kudasai.",
+            french: "Je n'ai pas compris. Répétez, s'il vous plaît.",
+          },
           { speaker: "ゆうこ", japanese: "きれいな とけい ですね。", romaji: "Kirei-na tokei desu ne.", french: "C'est une belle montre !" },
-          { speaker: "フランソワ", japanese: "ええ、ありがとう。これは、あたらしい です。", romaji: "Ee, arigatô. Kore wa atarashii desu.", french: "Oui, merci. Elle est neuve." },
+          {
+            speaker: "フランソワ",
+            japanese: "ええ、ありがとう。これは、あたらしい です。",
+            romaji: "Ee, arigatô. Kore wa atarashii desu.",
+            french: "Oui, merci. Elle est neuve.",
+          },
           { speaker: "ゆうこ", japanese: "いくら でしたか。", romaji: "Ikura deshita ka.", french: "Combien a-t-elle coûté ?" },
           { speaker: "フランソワ", japanese: "３０,０００ えんぐらい でした。", romaji: "30.000 en gurai deshita.", french: "Environ 30 000 yens." },
           { speaker: "ゆうこ", japanese: "ちょっと みせて ください。", romaji: "Chotto misete kudasai.", french: "Montre-la-moi un peu." },
           { speaker: "フランソワ", japanese: "はい、どうぞ。", romaji: "Hai, dôzo.", french: "Tiens." },
-          { speaker: "ゆうこ", japanese: "いい ですね。これを、わたしに ください。", romaji: "Ii desu ne. Kore o watashi ni kudasai.", french: "Elle est bien. Donne-la-moi." },
-          { speaker: "フランソワ", japanese: "いいえ、だめ です。ところで、フランスたいしかんの パーティーは いつ ですか。", romaji: "Iie, dame desu. Tokoro de, Furansu taishikan no pâti wa itsu desu ka.", french: "Non, pas question. Au fait, la réception de l'ambassade de France, c'est quand ?" },
-          { speaker: "ゆうこ", japanese: "あさって です。５がつ いつか です。", romaji: "Asatte desu. 5 gatsu itsuka desu.", french: "Après-demain. Le 5 mai." },
-          { speaker: "フランソワ", japanese: "あさっては、なんようび ですか。", romaji: "Asatte wa nan-yôbi desu ka.", french: "Après-demain, c'est quel jour ?" },
-          { speaker: "ゆうこ", japanese: "きょうは、５がつみっか かようび ですね。あしたは、５がつよっか すいようび、あさっては、５がつ いつか もくようび です。", romaji: "Kyô wa 5 gatsu mikka, ka-yôbi desu ne. Ashita wa 5 gatsu yokka, sui-yôbi. Asatte wa 5 gatsu itsuka, moku-yôbi desu.", french: "Aujourd'hui, c'est mardi 3 mai. Demain, mercredi 4 mai, et après-demain, jeudi 5 mai." },
-          { speaker: "フランソワ", japanese: "フランスたいしかんは、どこ ですか。", romaji: "Furansu taishikan wa doko desu ka.", french: "Où est l'ambassade de France ?" },
+          {
+            speaker: "ゆうこ",
+            japanese: "いい ですね。これを、わたしに ください。",
+            romaji: "Ii desu ne. Kore o watashi ni kudasai.",
+            french: "Elle est bien. Donne-la-moi.",
+          },
+          {
+            speaker: "フランソワ",
+            japanese: "いいえ、だめ です。ところで、フランスたいしかんの パーティーは いつ ですか。",
+            romaji: "Iie, dame desu. Tokoro de, Furansu taishikan no pâti wa itsu desu ka.",
+            french: "Non, pas question. Au fait, la réception de l'ambassade de France, c'est quand ?",
+          },
+          {
+            speaker: "ゆうこ",
+            japanese: "あさって です。５がつ いつか です。",
+            romaji: "Asatte desu. 5 gatsu itsuka desu.",
+            french: "Après-demain. Le 5 mai.",
+          },
+          {
+            speaker: "フランソワ",
+            japanese: "あさっては、なんようび ですか。",
+            romaji: "Asatte wa nan-yôbi desu ka.",
+            french: "Après-demain, c'est quel jour ?",
+          },
+          {
+            speaker: "ゆうこ",
+            japanese: "きょうは、５がつみっか かようび ですね。あしたは、５がつよっか すいようび、あさっては、５がつ いつか もくようび です。",
+            romaji: "Kyô wa 5 gatsu mikka, ka-yôbi desu ne. Ashita wa 5 gatsu yokka, sui-yôbi. Asatte wa 5 gatsu itsuka, moku-yôbi desu.",
+            french: "Aujourd'hui, c'est mardi 3 mai. Demain, mercredi 4 mai, et après-demain, jeudi 5 mai.",
+          },
+          {
+            speaker: "フランソワ",
+            japanese: "フランスたいしかんは、どこ ですか。",
+            romaji: "Furansu taishikan wa doko desu ka.",
+            french: "Où est l'ambassade de France ?",
+          },
           { speaker: "ゆうこ", japanese: "みなとくです。", romaji: "Minato-ku desu.", french: "À Minato-ku." },
         ],
         source: pdf([55]),
@@ -411,7 +513,12 @@ export const lecon10: LessonModuleInput = {
         lines: [
           { speaker: "Q", japanese: "このカメラは、おおきい ですか。", romaji: "Kono kamera wa ôkii desu ka.", french: "Cet appareil est-il grand ?" },
           { speaker: "R1", japanese: "はい、とても おおきいです。", romaji: "Hai, totemo ôkii desu.", french: "Oui, très grand." },
-          { speaker: "R2", japanese: "いいえ、あまり おおきくないです。ちいさいです。", romaji: "Iie, amari ôkikunai desu. Chiisai desu.", french: "Non, pas tellement. Il est petit." },
+          {
+            speaker: "R2",
+            japanese: "いいえ、あまり おおきくないです。ちいさいです。",
+            romaji: "Iie, amari ôkikunai desu. Chiisai desu.",
+            french: "Non, pas tellement. Il est petit.",
+          },
         ],
         source: pdf([56]),
       },
@@ -422,8 +529,24 @@ export const lecon10: LessonModuleInput = {
     source: pdf([52, 53, 54, 55, 56]),
   },
   vocabulary: [
-    ...I_TABLE.map(([adj, fr], i) => ({ id: `l10-i-${i + 1}`, japanese: adj, reading: adj, french: fr, lessonId: L, category: "adjectif -i", source: pdf([52]) })),
-    ...NA_TABLE.map(([adj, fr], i) => ({ id: `l10-na-${i + 1}`, japanese: `${adj}な`, reading: `${adj}な`, french: fr, lessonId: L, category: "adjectif -na", source: pdf([53]) })),
+    ...I_TABLE.map(([adj, fr], i) => ({
+      id: `l10-i-${i + 1}`,
+      japanese: adj,
+      reading: adj,
+      french: fr,
+      lessonId: L,
+      category: "adjectif -i",
+      source: pdf([52]),
+    })),
+    ...NA_TABLE.map(([adj, fr], i) => ({
+      id: `l10-na-${i + 1}`,
+      japanese: `${adj}な`,
+      reading: `${adj}な`,
+      french: fr,
+      lessonId: L,
+      category: "adjectif -na",
+      source: pdf([53]),
+    })),
     ...(
       [
         ["mouichido", "もう１ど", "もういちど", "mô 1 do", "encore une fois", 54],
@@ -454,7 +577,17 @@ export const lecon10: LessonModuleInput = {
       reading,
       romaji,
       french,
-      ...(id === "heya" ? { kanji: "部屋" } : id === "eki" ? { kanji: "駅" } : id === "kawa" ? { kanji: "川" } : id === "eiga" ? { kanji: "映画" } : id === "taishikan" ? { kanji: "大使館" } : {}),
+      ...(id === "heya"
+        ? { kanji: "部屋" }
+        : id === "eki"
+          ? { kanji: "駅" }
+          : id === "kawa"
+            ? { kanji: "川" }
+            : id === "eiga"
+              ? { kanji: "映画" }
+              : id === "taishikan"
+                ? { kanji: "大使館" }
+                : {}),
       lessonId: L,
       source: pdf([page]),
     })),
@@ -471,9 +604,24 @@ export const lecon10: LessonModuleInput = {
     id: "l10-exam",
     lessonId: L,
     questionIds: [
-      "l10-ex-1-i-1", "l10-ex-1-i-3", "l10-ex-1-i-7", "l10-ex-1-i-9", "l10-ex-1-na-1", "l10-ex-1-na-2", "l10-ex-2-1-1", "l10-ex-2-1-2",
-      "l10-ex-4-1", "l10-ex-4-3", "l10-ex-6-2", "l10-ex-6-3", "l10-ex-6-5", "l10-ex-time-markers", "l10-ex-amari-choice",
-      "l10-ex-exam-i", "l10-ex-exam-na", "l10-ex-exam-yoku",
+      "l10-ex-1-i-1",
+      "l10-ex-1-i-3",
+      "l10-ex-1-i-7",
+      "l10-ex-1-i-9",
+      "l10-ex-1-na-1",
+      "l10-ex-1-na-2",
+      "l10-ex-2-1-1",
+      "l10-ex-2-1-2",
+      "l10-ex-4-1",
+      "l10-ex-4-3",
+      "l10-ex-6-2",
+      "l10-ex-6-3",
+      "l10-ex-6-5",
+      "l10-ex-time-markers",
+      "l10-ex-amari-choice",
+      "l10-ex-exam-i",
+      "l10-ex-exam-na",
+      "l10-ex-exam-yoku",
     ],
     questionCount: 9,
   },

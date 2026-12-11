@@ -68,11 +68,7 @@ export function ResultsPanel({ cards, durationMs, onRetryMistakes, onNewQuiz, on
             Réessayer les erreurs
           </button>
         )}
-        <button
-          type="button"
-          onClick={onNewQuiz}
-          className={` font-semibold ${mistakes.length ? "btn" : "btn-primary"}`}
-        >
+        <button type="button" onClick={onNewQuiz} className={` font-semibold ${mistakes.length ? "btn" : "btn-primary"}`}>
           Nouveau quiz
         </button>
         <button type="button" onClick={onChangeSelection} className="btn  font-semibold">

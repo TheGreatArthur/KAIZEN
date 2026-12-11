@@ -106,9 +106,7 @@ export function alignDrawing(drawn: Stroke[], expected: Stroke[]): Stroke[] {
   const cb = { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 };
   // Translation is applied only partially: position errors still count.
   const shift = { x: (cb.x - ca.x) * 0.6, y: (cb.y - ca.y) * 0.6 };
-  return drawn.map((s) =>
-    s.map((p) => ({ x: ca.x + (p.x - ca.x) * scale + shift.x, y: ca.y + (p.y - ca.y) * scale + shift.y })),
-  );
+  return drawn.map((s) => s.map((p) => ({ x: ca.x + (p.x - ca.x) * scale + shift.x, y: ca.y + (p.y - ca.y) * scale + shift.y })));
 }
 
 interface Comparison {

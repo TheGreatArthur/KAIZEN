@@ -21,9 +21,7 @@ interface QuizGridProps {
 }
 
 export function QuizGrid({ characters, onAnswer, onFinish, onRestart, onBack }: QuizGridProps) {
-  const [cards, setCards] = useState<QuizCardState[]>(() =>
-    characters.map((character) => ({ character, value: "", status: "pending" })),
-  );
+  const [cards, setCards] = useState<QuizCardState[]>(() => characters.map((character) => ({ character, value: "", status: "pending" })));
   const cardsRef = useRef(cards);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const [startedAt] = useState(() => Date.now());
@@ -55,7 +53,7 @@ export function QuizGrid({ characters, onAnswer, onFinish, onRestart, onBack }: 
     if (current[index].status !== "pending") return;
     const answer = normalizeRomaji(value);
     const correct = isCorrectAnswer(current[index].character, answer);
-    const next = current.map((c, i) => (i === index ? { ...c, value: answer, status: correct ? "correct" : "wrong" } as const : c));
+    const next = current.map((c, i) => (i === index ? ({ ...c, value: answer, status: correct ? "correct" : "wrong" } as const) : c));
     commit(next);
     onAnswer(current[index].character, correct, answer);
     focusAfter(index, next);

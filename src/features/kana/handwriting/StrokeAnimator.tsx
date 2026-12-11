@@ -63,14 +63,9 @@ export function StrokeAnimator({ strokes, label, size = 140 }: StrokeAnimatorPro
         aria-label={label}
         className="rounded-2xl bg-sheet text-sheet-ink"
       >
-        <GlyphPaths strokes={strokes} width={3.5} pathProps={() => ({ stroke: "currentColor", "data-stroke": "" } as never)} />
+        <GlyphPaths strokes={strokes} width={3.5} pathProps={() => ({ stroke: "currentColor", "data-stroke": "" }) as never} />
       </svg>
-      <button
-        type="button"
-        onClick={play}
-        disabled={playing || strokes.length === 0}
-        className="btn  text-sm font-medium"
-      >
+      <button type="button" onClick={play} disabled={playing || strokes.length === 0} className="btn  text-sm font-medium">
         {playing ? "Animation…" : "Voir l'ordre des traits"}
       </button>
     </div>

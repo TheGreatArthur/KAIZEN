@@ -24,7 +24,17 @@ const TYPE_LABEL: Record<Exercise["type"], string> = {
  * Practice of a lesson: one exercise at a time, correction right after each answer.
  * Exercises can be taken in any order (list) and retried.
  */
-export function PracticeSession({ lessonId, lessonTitle, exercises, examHref }: { lessonId: string; lessonTitle: string; exercises: Exercise[]; examHref: string | null }) {
+export function PracticeSession({
+  lessonId,
+  lessonTitle,
+  exercises,
+  examHref,
+}: {
+  lessonId: string;
+  lessonTitle: string;
+  exercises: Exercise[];
+  examHref: string | null;
+}) {
   const progress = useProgress();
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState(() => emptyAnswer(exercises[0]));

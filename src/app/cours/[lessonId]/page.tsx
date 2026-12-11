@@ -25,8 +25,8 @@ export default async function LessonPage({ params }: PageProps<"/cours/[lessonId
       <>
         <PageHeader title={heading} back={{ href: "/cours", label: "← Cours" }} />
         <p className="card p-4">
-          Cette leçon figure dans le sommaire du PDF (pages 4 à 6) mais ses pages ne sont pas présentes dans le fichier fourni. Seuls le titre
-          et les notions annoncées sont connus : {lesson.description} Aucun contenu n&apos;a été inventé.
+          Cette leçon figure dans le sommaire du PDF (pages 4 à 6) mais ses pages ne sont pas présentes dans le fichier fourni. Seuls le titre et les notions
+          annoncées sont connus : {lesson.description} Aucun contenu n&apos;a été inventé.
         </p>
       </>
     );

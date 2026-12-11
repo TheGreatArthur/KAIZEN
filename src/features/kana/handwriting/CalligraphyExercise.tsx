@@ -227,9 +227,7 @@ function Practice({
                   </li>
                 ))}
                 {result.drawnCount < result.expectedCount && (
-                  <li className="text-error-ink">
-                    {result.expectedCount - result.drawnCount} trait(s) manquant(s)
-                  </li>
+                  <li className="text-error-ink">{result.expectedCount - result.drawnCount} trait(s) manquant(s)</li>
                 )}
               </ul>
             </>
@@ -242,8 +240,8 @@ function Practice({
             </p>
           )}
           <p className="mt-4 border-t border-line pt-3 text-xs text-muted">
-            La note compare approximativement votre tracé au modèle KanjiVG (position, forme, sens et ordre des traits). Elle ne
-            remplace pas l&apos;œil d&apos;un enseignant : un tracé bien noté peut rester maladroit, et inversement.
+            La note compare approximativement votre tracé au modèle KanjiVG (position, forme, sens et ordre des traits). Elle ne remplace pas l&apos;œil
+            d&apos;un enseignant : un tracé bien noté peut rester maladroit, et inversement.
           </p>
         </div>
       </div>
@@ -307,8 +305,8 @@ export function CalligraphyExercise({ script }: { script: KanaScript }) {
           <span className="text-xl text-muted">/100</span>
         </p>
         <p className="text-muted">
-          Score moyen (approximatif) sur {results.length} caractère{results.length > 1 ? "s" : ""} validé{results.length > 1 ? "s" : ""},{" "}
-          {passed} réussi{passed > 1 ? "s" : ""}
+          Score moyen (approximatif) sur {results.length} caractère{results.length > 1 ? "s" : ""} validé{results.length > 1 ? "s" : ""}, {passed} réussi
+          {passed > 1 ? "s" : ""}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button type="button" onClick={start} className="btn-primary font-semibold">

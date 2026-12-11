@@ -152,7 +152,11 @@ export function DrawingCanvas({ strokes, onStrokeEnd, colors, disabled, underlay
   };
 
   return (
-    <div ref={wrapper} className="relative overflow-hidden rounded-2xl bg-sheet border border-line ring-1 ring-sheet-edge" style={{ width: size, height: size }}>
+    <div
+      ref={wrapper}
+      className="relative overflow-hidden rounded-2xl bg-sheet border border-line ring-1 ring-sheet-edge"
+      style={{ width: size, height: size }}
+    >
       <svg viewBox={`0 0 ${GLYPH_BOX} ${GLYPH_BOX}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
         <g strokeWidth={0.5} strokeDasharray="2 2" style={{ stroke: "var(--sheet-rule)" }}>
           <line x1={GLYPH_BOX / 2} y1={0} x2={GLYPH_BOX / 2} y2={GLYPH_BOX} />

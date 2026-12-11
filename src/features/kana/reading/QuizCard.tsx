@@ -25,9 +25,7 @@ export function QuizCard({ card, index, inputRef, onChange, onKeyDown }: QuizCar
       <label htmlFor={`quiz-${index}`} className="grid flex-1 place-items-center pb-1 pt-3">
         <span
           lang="ja"
-          className={`whitespace-nowrap font-jp leading-none ${
-            character.char.length > 1 ? "text-3xl sm:text-4xl" : "text-5xl sm:text-[3.25rem]"
-          }`}
+          className={`whitespace-nowrap font-jp leading-none ${character.char.length > 1 ? "text-3xl sm:text-4xl" : "text-5xl sm:text-[3.25rem]"}`}
         >
           {character.char}
         </span>
@@ -55,9 +53,7 @@ export function QuizCard({ card, index, inputRef, onChange, onKeyDown }: QuizCar
                 : "border-transparent bg-transparent text-error-ink line-through"
           }`}
         />
-        {status === "wrong" && (
-          <span className="block text-center text-xs font-semibold text-error-ink">{character.romaji[0]}</span>
-        )}
+        {status === "wrong" && <span className="block text-center text-xs font-semibold text-error-ink">{character.romaji[0]}</span>}
       </div>
     </div>
   );

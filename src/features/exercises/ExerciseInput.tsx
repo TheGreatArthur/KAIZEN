@@ -47,7 +47,12 @@ export function ExercisePrompt({ exercise, showRomaji }: { exercise: Exercise; s
       <p className="font-medium">{exercise.instruction}</p>
       {exercise.illustration && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={exercise.illustration.src} alt={exercise.illustration.alt} className="max-h-72 w-auto self-start rounded-md border border-line" loading="lazy" />
+        <img
+          src={exercise.illustration.src}
+          alt={exercise.illustration.alt}
+          className="max-h-72 w-auto self-start rounded-md border border-line"
+          loading="lazy"
+        />
       )}
       {exercise.prompt && (
         <div className="flex flex-wrap items-center gap-3">
@@ -97,7 +102,10 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
       <fieldset disabled={disabled} className="grid gap-2 sm:grid-cols-2">
         <legend className="sr-only">Choix</legend>
         {e.choices.map((c) => (
-          <label key={c} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border p-2 ${value.value === c ? "border-accent bg-accent-soft" : "border-line"}`}>
+          <label
+            key={c}
+            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border p-2 ${value.value === c ? "border-accent bg-accent-soft" : "border-line"}`}
+          >
             <input type="radio" name={`choice-${e.id}`} checked={value.value === c} onChange={() => onChange({ type: "choice", value: c })} />
             <span lang={/[぀-ヿ]/u.test(c) ? "ja" : undefined} className={/[぀-ヿ]/u.test(c) ? "font-jp" : undefined}>
               {c}

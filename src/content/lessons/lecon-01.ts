@@ -5,7 +5,16 @@ const L = "lecon-01";
 const NEG = "[ではありません|じゃありません]";
 
 /** PDF p9 / p11 « れい » 1 : choose between two nationalities. */
-function choiceDialogue(id: string, n: number, wrong: string, right: string, wrongFr: string, rightFr: string, pages: number[], original: string): ExerciseDraft {
+function choiceDialogue(
+  id: string,
+  n: number,
+  wrong: string,
+  right: string,
+  wrongFr: string,
+  rightFr: string,
+  pages: number[],
+  original: string,
+): ExerciseDraft {
   return {
     id,
     type: "text",
@@ -39,29 +48,25 @@ const exercises = forLesson(L, [
       ["ロシアじん", "russe", false, 3],
       ["ギリシャじん", "grec(que)", true, 4],
     ] as const
-  ).map(
-    ([nat, fr, yes, n]): ExerciseDraft => ({
-      id: `l01-ex-5-2-${n}`,
-      type: "text",
-      answerKind: "japanese",
-      open: false,
-      instruction: yes ? `Vous êtes ${fr} : répondez « oui, c'est exact ».` : `Vous n'êtes pas ${fr} : répondez « non ».`,
-      prompt: `（あなたは、）${nat}ですか。`,
-      correction: {
-        acceptedAnswers: yes
-          ? ["はい(、)そうです", `はい(、)(わたしは)${nat}です`]
-          : [`いいえ(、)そう${NEG}`, `いいえ(、)(わたしは)${nat}${NEG}`],
-        explanation: yes
-          ? "Pour confirmer : はい、そうです。 (« Oui, c'est exact. »)"
-          : "Pour infirmer : いいえ、そうではありません。 (« Non, ce n'est pas le cas. »)",
-        rule: "Le sujet (あなたは / わたしは) est souvent omis quand il est évident.",
-      },
-      conceptIds: ["l01-hai-iie", "l01-desu-negative"],
-      difficulty: 1,
-      source: pdf([11], "L1-5-ex2", `Item ${n}`),
-      usage: "both",
-    }),
-  ),
+  ).map(([nat, fr, yes, n]): ExerciseDraft => ({
+    id: `l01-ex-5-2-${n}`,
+    type: "text",
+    answerKind: "japanese",
+    open: false,
+    instruction: yes ? `Vous êtes ${fr} : répondez « oui, c'est exact ».` : `Vous n'êtes pas ${fr} : répondez « non ».`,
+    prompt: `（あなたは、）${nat}ですか。`,
+    correction: {
+      acceptedAnswers: yes ? ["はい(、)そうです", `はい(、)(わたしは)${nat}です`] : [`いいえ(、)そう${NEG}`, `いいえ(、)(わたしは)${nat}${NEG}`],
+      explanation: yes
+        ? "Pour confirmer : はい、そうです。 (« Oui, c'est exact. »)"
+        : "Pour infirmer : いいえ、そうではありません。 (« Non, ce n'est pas le cas. »)",
+      rule: "Le sujet (あなたは / わたしは) est souvent omis quand il est évident.",
+    },
+    conceptIds: ["l01-hai-iie", "l01-desu-negative"],
+    difficulty: 1,
+    source: pdf([11], "L1-5-ex2", `Item ${n}`),
+    usage: "both",
+  })),
   {
     id: "l01-ex-5-3-1",
     type: "text",
@@ -99,13 +104,21 @@ const exercises = forLesson(L, [
     type: "dialogue",
     instruction: "Vous êtes M. / Mme Dupont : parlez avec M. Yamada.",
     lines: [
-      { speaker: "やまだ", japanese: "はじめまして。わたしの なまえは やまだ です。どうぞ よろしく。", romaji: "Hajimemashite. Watashi no namae wa Yamada desu. Dôzo yoroshiku." },
+      {
+        speaker: "やまだ",
+        japanese: "はじめまして。わたしの なまえは やまだ です。どうぞ よろしく。",
+        romaji: "Hajimemashite. Watashi no namae wa Yamada desu. Dôzo yoroshiku.",
+      },
       {
         speaker: "デュポン",
         cue: "Présentez-vous : « Enchanté(e). Je suis Dupont. Ravi(e) de faire votre connaissance. »",
         accepted: ["はじめまして(。)[わたしは|わたしのなまえは]デュポンです(。)(どうぞよろしく)"],
       },
-      { speaker: "やまだ", japanese: "わたしは にほんじん です。あなたは フランスじん ですか。", romaji: "Watashi wa nihon-jin desu. Anata wa furansu-jin desu ka." },
+      {
+        speaker: "やまだ",
+        japanese: "わたしは にほんじん です。あなたは フランスじん ですか。",
+        romaji: "Watashi wa nihon-jin desu. Anata wa furansu-jin desu ka.",
+      },
       {
         speaker: "デュポン",
         cue: "Répondez que oui, vous êtes français(e).",
@@ -322,7 +335,12 @@ const exercises = forLesson(L, [
     id: "l01-ex-exam-iie",
     type: "choice",
     instruction: "On vous demande « あなたは にほんじんですか。 ». Vous êtes vietnamien(ne). Quelle réponse est correcte ?",
-    choices: ["はい、そうです。", "いいえ、そうではありません。ベトナムじんです。", "いいえ、ベトナムじんではありません。", "はい、ベトナムじんではありません。"],
+    choices: [
+      "はい、そうです。",
+      "いいえ、そうではありません。ベトナムじんです。",
+      "いいえ、ベトナムじんではありません。",
+      "はい、ベトナムじんではありません。",
+    ],
     correction: {
       acceptedAnswers: ["いいえ、そうではありません。ベトナムじんです。"],
       explanation: "On répond いいえ (non), on nie avec そうではありません, puis on donne sa nationalité.",
@@ -387,8 +405,20 @@ export const lecon01: LessonModuleInput = {
         kind: "vocabulary",
         title: "2. こくせき : nationalités",
         vocabularyIds: [
-          "l01-doitsujin", "l01-igirisujin", "l01-chuugokujin", "l01-furansujin", "l01-indojin", "l01-nihonjin", "l01-roshiajin",
-          "l01-amerikajin", "l01-kanadajin", "l01-supeinjin", "l01-girishajin", "l01-itariajin", "l01-oosutorariajin", "l01-betonamujin",
+          "l01-doitsujin",
+          "l01-igirisujin",
+          "l01-chuugokujin",
+          "l01-furansujin",
+          "l01-indojin",
+          "l01-nihonjin",
+          "l01-roshiajin",
+          "l01-amerikajin",
+          "l01-kanadajin",
+          "l01-supeinjin",
+          "l01-girishajin",
+          "l01-itariajin",
+          "l01-oosutorariajin",
+          "l01-betonamujin",
         ],
         source: pdf([8]),
       },
@@ -398,8 +428,18 @@ export const lecon01: LessonModuleInput = {
         title: "3. れんしゅう : exemple",
         context: "○ affirmatif, × négatif. Pratiquez les dialogues comme dans l'exemple.",
         lines: [
-          { speaker: "Q", japanese: "あなたは、イギリスじんですか、イタリアじんですか。", romaji: "Anata wa igirisu-jin desu ka, itaria-jin desu ka?", french: "Êtes-vous anglais(e) ou italien(ne) ?" },
-          { speaker: "R", japanese: "わたしは、イギリスじんではありません。イタリアじんです。", romaji: "Watashi wa igirisu-jin dewa arimasen. Itaria-jin desu.", french: "Je ne suis pas anglais(e). Je suis italien(ne)." },
+          {
+            speaker: "Q",
+            japanese: "あなたは、イギリスじんですか、イタリアじんですか。",
+            romaji: "Anata wa igirisu-jin desu ka, itaria-jin desu ka?",
+            french: "Êtes-vous anglais(e) ou italien(ne) ?",
+          },
+          {
+            speaker: "R",
+            japanese: "わたしは、イギリスじんではありません。イタリアじんです。",
+            romaji: "Watashi wa igirisu-jin dewa arimasen. Itaria-jin desu.",
+            french: "Je ne suis pas anglais(e). Je suis italien(ne).",
+          },
         ],
         source: pdf([9]),
       },
@@ -407,7 +447,20 @@ export const lecon01: LessonModuleInput = {
         id: "vocabulaire",
         kind: "vocabulary",
         title: "4. たんご : vocabulaire de la conversation",
-        vocabularyIds: ["l01-hajimemashite", "l01-douzoyoroshiku", "l01-watashi", "l01-anata", "l01-no", "l01-wa", "l01-ka", "l01-namae", "l01-desu", "l01-dewaarimasen", "l01-hai", "l01-iie"],
+        vocabularyIds: [
+          "l01-hajimemashite",
+          "l01-douzoyoroshiku",
+          "l01-watashi",
+          "l01-anata",
+          "l01-no",
+          "l01-wa",
+          "l01-ka",
+          "l01-namae",
+          "l01-desu",
+          "l01-dewaarimasen",
+          "l01-hai",
+          "l01-iie",
+        ],
         source: pdf([9]),
       },
       {
@@ -415,10 +468,30 @@ export const lecon01: LessonModuleInput = {
         kind: "dialogue",
         title: "しょうかい : présentation",
         lines: [
-          { speaker: "やまだ", japanese: "はじめまして。わたしの なまえは やまだ です。どうぞ よろしく。", romaji: "Hajimemashite. Watashi no namae wa Yamada desu. Dôzo yoroshiku.", french: "Enchanté. Je m'appelle Yamada. Ravi de faire votre connaissance." },
-          { speaker: "デュポン", japanese: "はじめまして。わたしは デュポン です。どうぞ よろしく。", romaji: "Hajimemashite. Watashi wa Dupont desu. Dôzo yoroshiku.", french: "Enchanté. Je suis Dupont. Ravi de faire votre connaissance." },
-          { speaker: "やまだ", japanese: "わたしは にほんじん です。あなたは アメリカじん ですか。", romaji: "Watashi wa nihon-jin desu. Anata wa amerika-jin desu ka.", french: "Je suis japonais. Êtes-vous américain ?" },
-          { speaker: "デュポン", japanese: "いいえ、わたしは アメリカじん ではありません、フランスじん です。", romaji: "Iie, watashi wa amerika-jin dewa arimasen, furansu-jin desu.", french: "Non, je ne suis pas américain, je suis français." },
+          {
+            speaker: "やまだ",
+            japanese: "はじめまして。わたしの なまえは やまだ です。どうぞ よろしく。",
+            romaji: "Hajimemashite. Watashi no namae wa Yamada desu. Dôzo yoroshiku.",
+            french: "Enchanté. Je m'appelle Yamada. Ravi de faire votre connaissance.",
+          },
+          {
+            speaker: "デュポン",
+            japanese: "はじめまして。わたしは デュポン です。どうぞ よろしく。",
+            romaji: "Hajimemashite. Watashi wa Dupont desu. Dôzo yoroshiku.",
+            french: "Enchanté. Je suis Dupont. Ravi de faire votre connaissance.",
+          },
+          {
+            speaker: "やまだ",
+            japanese: "わたしは にほんじん です。あなたは アメリカじん ですか。",
+            romaji: "Watashi wa nihon-jin desu. Anata wa amerika-jin desu ka.",
+            french: "Je suis japonais. Êtes-vous américain ?",
+          },
+          {
+            speaker: "デュポン",
+            japanese: "いいえ、わたしは アメリカじん ではありません、フランスじん です。",
+            romaji: "Iie, watashi wa amerika-jin dewa arimasen, furansu-jin desu.",
+            french: "Non, je ne suis pas américain, je suis français.",
+          },
         ],
         source: pdf([10]),
       },
@@ -547,7 +620,15 @@ export const lecon01: LessonModuleInput = {
       reading: japanese,
       romaji,
       french,
-      ...(id === "nihon" ? { kanji: "日本" } : id === "chuugoku" ? { kanji: "中国" } : id === "nihongo" ? { kanji: "日本語" } : id === "eigo" ? { kanji: "英語" } : {}),
+      ...(id === "nihon"
+        ? { kanji: "日本" }
+        : id === "chuugoku"
+          ? { kanji: "中国" }
+          : id === "nihongo"
+            ? { kanji: "日本語" }
+            : id === "eigo"
+              ? { kanji: "英語" }
+              : {}),
       lessonId: L,
       category: id.endsWith("go") && (id === "eigo" || id === "nihongo") ? "langue" : "pays",
       source: pdf([10]),
@@ -569,9 +650,23 @@ export const lecon01: LessonModuleInput = {
     id: "l01-exam",
     lessonId: L,
     questionIds: [
-      "l01-ex-3-1", "l01-ex-3-2", "l01-ex-3-3", "l01-ex-3-4", "l01-ex-5-2-1", "l01-ex-5-2-4", "l01-ex-5-3-1",
-      "l01-ex-particle-wa", "l01-ex-particle-no", "l01-ex-particle-ka", "l01-ex-order-negative", "l01-ex-language",
-      "l01-ex-tr-fr-ja-1", "l01-ex-tr-ja-fr-1", "l01-ex-exam-canada", "l01-ex-exam-name", "l01-ex-exam-iie",
+      "l01-ex-3-1",
+      "l01-ex-3-2",
+      "l01-ex-3-3",
+      "l01-ex-3-4",
+      "l01-ex-5-2-1",
+      "l01-ex-5-2-4",
+      "l01-ex-5-3-1",
+      "l01-ex-particle-wa",
+      "l01-ex-particle-no",
+      "l01-ex-particle-ka",
+      "l01-ex-order-negative",
+      "l01-ex-language",
+      "l01-ex-tr-fr-ja-1",
+      "l01-ex-tr-ja-fr-1",
+      "l01-ex-exam-canada",
+      "l01-ex-exam-name",
+      "l01-ex-exam-iie",
     ],
     questionCount: 8,
   },

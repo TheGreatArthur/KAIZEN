@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MODULES } from "@/content";
+import { MODULES, READING_DICTIONARY } from "@/content";
+import { type AnswerValue, evaluate } from "@/features/exercises/evaluate";
+import { canonicalAnswer } from "@/lib/corrections/patterns";
 import { HIRAGANA, KATAKANA } from "@/content/kana";
 import { buildManifest, checkIntegrity, patternSyntaxError } from "@/lib/validation/integrity";
 
@@ -46,5 +48,37 @@ describe("patternSyntaxError", () => {
     expect(patternSyntaxError("a|b")).not.toBeNull();
     expect(patternSyntaxError("[a|b")).not.toBeNull();
     expect(patternSyntaxError("(a]")).not.toBeNull();
+  });
+});
+
+describe("expected answers grade as correct", () => {
+  const exercises = MODULES.flatMap((m) => m.exercises).filter((e) => e.type !== "handwriting");
+  const fill = (p: string) => canonicalAnswer(p).replaceAll("*", "マルタン");
+
+  it.each(exercises.map((e) => [e.id, e] as const))("%s", (_, e) => {
+    let answer: AnswerValue;
+    switch (e.type) {
+      case "choice":
+        answer = { type: "choice", value: e.correction.acceptedAnswers[0] };
+        break;
+      case "text":
+        answer = { type: "text", value: fill(e.correction.acceptedAnswers[0]) };
+        break;
+      case "fill":
+        answer = { type: "fill", values: e.blanks.map((b) => fill(b.accepted[0])) };
+        break;
+      case "order":
+        answer = { type: "order", tokens: e.tokens };
+        break;
+      case "match":
+        answer = { type: "match", pairs: Object.fromEntries(e.pairs.map((p) => [p.left, p.right])) };
+        break;
+      case "dialogue":
+        answer = { type: "dialogue", values: e.lines.map((l) => ("accepted" in l ? fill(l.accepted[0]) : "")) };
+        break;
+      default:
+        return;
+    }
+    expect(evaluate(e, answer, READING_DICTIONARY).status).toBe("correct");
   });
 });

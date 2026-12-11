@@ -54,7 +54,16 @@ function KanaReview({ character, onDone }: { character: Character; onDone: () =>
       <p lang="ja" className="font-jp text-6xl">
         {character.char}
       </p>
-      <input className="field" value={value} onChange={(e) => setValue(e.target.value)} readOnly={result !== null} autoComplete="off" autoCapitalize="none" autoFocus aria-label="Lecture en romaji" />
+      <input
+        className="field"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        readOnly={result !== null}
+        autoComplete="off"
+        autoCapitalize="none"
+        autoFocus
+        aria-label="Lecture en romaji"
+      />
       <div aria-live="polite">
         {result !== null && (
           <p className={`rounded-lg p-3 ${result ? "bg-success-soft" : "bg-error-soft"}`}>
@@ -97,7 +106,14 @@ function ExerciseReview({ exercise, onDone }: { exercise: Exercise; onDone: () =
         </p>
       )}
       <ExercisePrompt exercise={exercise} showRomaji={progress?.preferences.showRomaji ?? true} />
-      <ExerciseInput exercise={exercise} value={answer} onChange={setAnswer} disabled={!!ev} tolerance={progress?.preferences.handwritingTolerance ?? "normal"} onSubmit={validate} />
+      <ExerciseInput
+        exercise={exercise}
+        value={answer}
+        onChange={setAnswer}
+        disabled={!!ev}
+        tolerance={progress?.preferences.handwritingTolerance ?? "normal"}
+        onSubmit={validate}
+      />
       <div aria-live="polite">{ev && <Correction exercise={exercise} evaluation={ev} given={ev.summary} />}</div>
       <button type="submit" className="btn-primary self-start" disabled={!ev && !isAnswered(exercise, answer)}>
         {ev ? "Suivant" : "Valider"}
@@ -123,7 +139,11 @@ export function ReviewSession() {
     const boxes = REVIEW_INTERVALS_DAYS.map((_, b) => Object.values(progress.review).filter((i) => i.box === b).length);
     return (
       <div className="flex flex-col gap-4">
-        {queue && <p className="card p-4">Session terminée : {queue.length} élément{queue.length > 1 ? "s" : ""} revu{queue.length > 1 ? "s" : ""}.</p>}
+        {queue && (
+          <p className="card p-4">
+            Session terminée : {queue.length} élément{queue.length > 1 ? "s" : ""} revu{queue.length > 1 ? "s" : ""}.
+          </p>
+        )}
         <section className="card flex flex-col gap-3 p-4">
           <p>
             <strong>{due.length}</strong> élément{due.length > 1 ? "s" : ""} à réviser maintenant sur {total} suivi{total > 1 ? "s" : ""}.
@@ -145,8 +165,8 @@ export function ReviewSession() {
           <details className="text-sm">
             <summary className="cursor-pointer">Fonctionnement</summary>
             <p className="mt-2">
-              Chaque exercice ou kana pratiqué entre dans une boîte. Une erreur le remet dans la boîte 0 (révision le jour même) ; une bonne réponse
-              le fait passer à la boîte suivante. Les réponses « non reconnues » ne changent pas la boîte.
+              Chaque exercice ou kana pratiqué entre dans une boîte. Une erreur le remet dans la boîte 0 (révision le jour même) ; une bonne réponse le fait
+              passer à la boîte suivante. Les réponses « non reconnues » ne changent pas la boîte.
             </p>
             <ul className="mt-2">
               {boxes.map((n, b) => (
@@ -173,7 +193,11 @@ export function ReviewSession() {
           Arrêter
         </button>
       </div>
-      {item.kind === "kana" ? <KanaReview key={item.key} character={item.character} onDone={next} /> : <ExerciseReview key={item.key} exercise={item.exercise} onDone={next} />}
+      {item.kind === "kana" ? (
+        <KanaReview key={item.key} character={item.character} onDone={next} />
+      ) : (
+        <ExerciseReview key={item.key} exercise={item.exercise} onDone={next} />
+      )}
     </section>
   );
 }

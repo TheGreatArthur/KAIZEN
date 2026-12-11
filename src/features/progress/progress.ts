@@ -48,9 +48,7 @@ export function markLessonViewed(p: Progress, lessonId: string, now: Date): Prog
 
 export function setLessonDone(p: Progress, lessonId: string, done: boolean, now: Date): Progress {
   const prev = p.lessons[lessonId] ?? { markedDone: false };
-  const next = done
-    ? { ...prev, markedDone: true, completedAt: prev.completedAt ?? now.toISOString() }
-    : { viewedAt: prev.viewedAt, markedDone: false };
+  const next = done ? { ...prev, markedDone: true, completedAt: prev.completedAt ?? now.toISOString() } : { viewedAt: prev.viewedAt, markedDone: false };
   return touch({ ...p, lessons: { ...p.lessons, [lessonId]: next } }, now);
 }
 
@@ -86,13 +84,7 @@ export function recordAnswer(p: Progress, e: AnswerEvent, now: Date): Progress {
   return touch({ ...p, exercises, review, conceptErrors }, now);
 }
 
-export function recordExamAttempt(
-  p: Progress,
-  attempt: ExamAttempt,
-  lessonId: string,
-  conceptsByExercise: Record<string, string[]>,
-  now: Date,
-): Progress {
+export function recordExamAttempt(p: Progress, attempt: ExamAttempt, lessonId: string, conceptsByExercise: Record<string, string[]>, now: Date): Progress {
   let next: Progress = {
     ...p,
     exams: { ...p.exams, [attempt.examId]: [...(p.exams[attempt.examId] ?? []), attempt].slice(-MAX_EXAM_ATTEMPTS) },

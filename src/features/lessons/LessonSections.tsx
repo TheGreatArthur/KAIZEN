@@ -140,7 +140,9 @@ function Body({ section }: { section: LessonSection }) {
       );
     case "note":
       return (
-        <p className={`rounded-md border-l-4 p-3 text-sm ${section.tone === "warning" ? "border-warning bg-warning-soft" : "border-accent bg-card-muted"}`}>{section.text}</p>
+        <p className={`rounded-md border-l-4 p-3 text-sm ${section.tone === "warning" ? "border-warning bg-warning-soft" : "border-accent bg-card-muted"}`}>
+          {section.text}
+        </p>
       );
   }
 }

@@ -20,21 +20,7 @@ import { salutations } from "./lessons/salutations";
  * Content registry: every lesson module is validated by its Zod schema when loaded,
  * then enriched with generated vocabulary exercises. Lessons are sorted in PDF order.
  */
-const SOURCES = [
-  prononciation,
-  salutations,
-  lecon01,
-  lecon02,
-  lecon03,
-  lecon04,
-  lecon05,
-  lecon06,
-  lecon07,
-  lecon08,
-  lecon09,
-  lecon10,
-  ...missingLessons,
-];
+const SOURCES = [prononciation, salutations, lecon01, lecon02, lecon03, lecon04, lecon05, lecon06, lecon07, lecon08, lecon09, lecon10, ...missingLessons];
 
 function build(): LessonModule[] {
   return SOURCES.map((source) => {

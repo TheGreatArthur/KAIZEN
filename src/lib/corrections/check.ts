@@ -46,11 +46,11 @@ function wildcardRegex(text: string, relaxParticles: boolean): RegExp {
 
 function japaneseVariants(patterns: string[], dictionary: ReadingDictionary): { raw: string; comparable: string }[] {
   return patterns.flatMap((p) =>
-    expandPattern(p).map((raw) => ({
-      raw,
+    expandPattern(p).flatMap((raw) =>
       // Patterns are authored in kana (or kanji listed in the dictionary); `*` survives normalization.
-      comparable: toComparable(raw.replaceAll("*", "＊"), dictionary).forms[0].replaceAll("＊", "*"),
-    })),
+      // Digits in a pattern (「１５にち」) are read like the learner's digits.
+      toComparable(raw.replaceAll("*", "＊"), dictionary, true).forms.map((f) => ({ raw, comparable: f.replaceAll("＊", "*") })),
+    ),
   );
 }
 
@@ -111,9 +111,7 @@ export function checkText(
   // Not accepted: explain the most likely mistake, compared with the closest concrete variant.
   const concrete = variants.filter((v) => !v.comparable.includes("*"));
   const target =
-    concrete.length > 0
-      ? concrete.reduce((best, v) => (distance(forms[0], v.comparable) < distance(forms[0], best.comparable) ? v : best))
-      : variants[0];
+    concrete.length > 0 ? concrete.reduce((best, v) => (distance(forms[0], v.comparable) < distance(forms[0], best.comparable) ? v : best)) : variants[0];
   const hints = new Set<HintCode>();
   for (const f of forms) {
     for (const h of diagnose(katakanaToHiragana(f), target.comparable)) {

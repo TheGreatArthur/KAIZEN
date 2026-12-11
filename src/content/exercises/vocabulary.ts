@@ -31,9 +31,7 @@ export function vocabularyExercises(lessonId: string, vocabulary: Vocabulary[]):
   if (items.length < 4) return [];
   return items.map((v, index) => {
     const distractors = pickDistractors(items, index, 3);
-    const choices = [v, ...distractors]
-      .map((d) => d.french)
-      .sort((a, b) => a.localeCompare(b, "fr"));
+    const choices = [v, ...distractors].map((d) => d.french).sort((a, b) => a.localeCompare(b, "fr"));
     return {
       id: `vocab-${v.id}`,
       lessonId,

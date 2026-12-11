@@ -20,11 +20,7 @@ export function kanjiVgFile(char: string): string {
 }
 
 /** Expands compact row definitions into domain characters. */
-export function buildCharacters(
-  script: KanaScript,
-  rows: KanaRowDef[],
-  strokeCounts: Record<string, number>,
-): Character[] {
+export function buildCharacters(script: KanaScript, rows: KanaRowDef[], strokeCounts: Record<string, number>): Character[] {
   return rows.flatMap(({ row, group, cells }) =>
     cells.flatMap((cell, slot) => {
       if (!cell) return [];

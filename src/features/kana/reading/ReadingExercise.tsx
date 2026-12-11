@@ -27,9 +27,7 @@ const MODES: { id: Mode; label: string; help: string }[] = [
 ];
 
 type Phase =
-  | { name: "select" }
-  | { name: "run"; mode: Mode; characters: Character[]; run: number }
-  | { name: "results"; outcome: QuizOutcome; characters: Character[] };
+  { name: "select" } | { name: "run"; mode: Mode; characters: Character[]; run: number } | { name: "results"; outcome: QuizOutcome; characters: Character[] };
 
 export function ReadingExercise({ script }: { script: KanaScript }) {
   const characters = charactersOf(script).filter((c) => c.quizzable);
@@ -79,8 +77,7 @@ export function ReadingExercise({ script }: { script: KanaScript }) {
           onBack={back}
         />
       );
-    if (phase.mode === "words")
-      return <WordReading key={phase.run} words={available} onFinish={(c, t) => saveSession(c, t)} onBack={back} />;
+    if (phase.mode === "words") return <WordReading key={phase.run} words={available} onFinish={(c, t) => saveSession(c, t)} onBack={back} />;
     return (
       <ChoiceQuiz
         key={phase.run}
@@ -99,7 +96,12 @@ export function ReadingExercise({ script }: { script: KanaScript }) {
       <ResultsPanel
         cards={phase.outcome.cards}
         durationMs={phase.outcome.durationMs}
-        onRetryMistakes={() => start(phase.outcome.cards.filter((c) => c.status === "wrong").map((c) => c.character), "grid")}
+        onRetryMistakes={() =>
+          start(
+            phase.outcome.cards.filter((c) => c.status === "wrong").map((c) => c.character),
+            "grid",
+          )
+        }
         onNewQuiz={() => start(chosen, "grid")}
         onChangeSelection={() => setPhase({ name: "select" })}
       />
@@ -113,7 +115,10 @@ export function ReadingExercise({ script }: { script: KanaScript }) {
         <legend className="px-1 text-sm font-semibold">Type d&apos;exercice</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {MODES.map((m) => (
-            <label key={m.id} className={`flex min-h-11 cursor-pointer gap-2 rounded-lg border p-2 ${mode === m.id ? "border-accent bg-accent-soft" : "border-line"}`}>
+            <label
+              key={m.id}
+              className={`flex min-h-11 cursor-pointer gap-2 rounded-lg border p-2 ${mode === m.id ? "border-accent bg-accent-soft" : "border-line"}`}
+            >
               <input type="radio" name="reading-mode" checked={mode === m.id} onChange={() => setMode(m.id)} className="mt-1" />
               <span>
                 <span className="font-medium">{m.label}</span>

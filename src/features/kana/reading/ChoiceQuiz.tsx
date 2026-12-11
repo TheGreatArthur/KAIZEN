@@ -94,7 +94,13 @@ export function ChoiceQuiz({ selection, pool, direction, onAnswer, onFinish, onB
       </div>
       <ul className="grid grid-cols-2 gap-2">
         {q.options.map((c, i) => {
-          const state = !picked ? "" : c.id === q.character.id ? "border-success bg-success-soft" : c.id === picked.id ? "border-error bg-error-soft" : "opacity-60";
+          const state = !picked
+            ? ""
+            : c.id === q.character.id
+              ? "border-success bg-success-soft"
+              : c.id === picked.id
+                ? "border-error bg-error-soft"
+                : "opacity-60";
           return (
             <li key={c.id}>
               <button

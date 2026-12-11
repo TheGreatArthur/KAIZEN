@@ -84,9 +84,7 @@ export function pathToPoints(d: string, samplesPerCurve = 12): Point[] {
         break;
       }
       case "S": {
-        const c1 = lastCtrl && (lastCmd === "C" || lastCmd === "S")
-          ? { x: 2 * cur.x - lastCtrl.x, y: 2 * cur.y - lastCtrl.y }
-          : { ...cur };
+        const c1 = lastCtrl && (lastCmd === "C" || lastCmd === "S") ? { x: 2 * cur.x - lastCtrl.x, y: 2 * cur.y - lastCtrl.y } : { ...cur };
         const c2 = abs(num(), num());
         const end = abs(num(), num());
         curve(c1, c2, end);
@@ -96,11 +94,12 @@ export function pathToPoints(d: string, samplesPerCurve = 12): Point[] {
       }
       case "Q":
       case "T": {
-        const q: Point = C === "Q"
-          ? abs(num(), num())
-          : lastCtrl && (lastCmd === "Q" || lastCmd === "T")
-            ? { x: 2 * cur.x - lastCtrl.x, y: 2 * cur.y - lastCtrl.y }
-            : { ...cur };
+        const q: Point =
+          C === "Q"
+            ? abs(num(), num())
+            : lastCtrl && (lastCmd === "Q" || lastCmd === "T")
+              ? { x: 2 * cur.x - lastCtrl.x, y: 2 * cur.y - lastCtrl.y }
+              : { ...cur };
         const end = abs(num(), num());
         // Quadratic → cubic control points
         const c1 = { x: cur.x + (2 / 3) * (q.x - cur.x), y: cur.y + (2 / 3) * (q.y - cur.y) };

@@ -87,10 +87,7 @@ export const progressSchema = z.object({
   version: z.literal(PROGRESS_VERSION),
   createdAt: iso,
   updatedAt: iso,
-  lastActivity: z
-    .object({ at: iso, label: z.string(), href: z.string() })
-    .nullable()
-    .default(null),
+  lastActivity: z.object({ at: iso, label: z.string(), href: z.string() }).nullable().default(null),
   lessons: z.record(lessonRecordSchema).default({}),
   exercises: z.record(exerciseRecordSchema).default({}),
   exams: z.record(z.array(examAttemptSchema)).default({}),

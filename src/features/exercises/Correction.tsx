@@ -23,7 +23,9 @@ export function Correction({ exercise, evaluation, given }: { exercise: Exercise
     <div className={`rounded-lg border-l-4 p-3 ${STATUS_STYLE[status]}`} role="status">
       <p className="font-semibold">{STATUS_LABEL[status]}</p>
       {status === "unrecognized" && (
-        <p className="text-sm">Votre réponse ne figure pas parmi les réponses prévues : elle n&apos;est pas forcément fausse. Comparez-la avec la correction.</p>
+        <p className="text-sm">
+          Votre réponse ne figure pas parmi les réponses prévues : elle n&apos;est pas forcément fausse. Comparez-la avec la correction.
+        </p>
       )}
       {given !== undefined && given !== "" && status !== "correct" && (
         <p className="mt-1 text-sm">

@@ -116,7 +116,14 @@ export function ExamSession({ exam, lessonId, lessonTitle, pool }: Props) {
           </h2>
           <span className="text-sm text-muted">Correction à la fin</span>
         </div>
-        <div role="progressbar" aria-label="Avancement de l'examen" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index} className="h-1.5 rounded-full bg-card-muted">
+        <div
+          role="progressbar"
+          aria-label="Avancement de l'examen"
+          aria-valuemin={0}
+          aria-valuemax={questions.length}
+          aria-valuenow={index}
+          className="h-1.5 rounded-full bg-card-muted"
+        >
           <div className="h-full rounded-full bg-accent" style={{ width: `${(index / questions.length) * 100}%` }} />
         </div>
         <ExercisePrompt exercise={q} showRomaji={progress?.preferences.showRomaji ?? true} />

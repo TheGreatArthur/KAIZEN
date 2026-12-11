@@ -8,7 +8,10 @@ export default function HomePage() {
     <div className="flex flex-col gap-6">
       <header>
         <h1 className="text-3xl font-bold">
-          Japonais niveau 1 <span lang="ja" className="font-jp text-2xl font-normal">にほんご</span>
+          Japonais niveau 1{" "}
+          <span lang="ja" className="font-jp text-2xl font-normal">
+            にほんご
+          </span>
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
           Le cours complet du support « Japonais niveau 1 » : prononciation, salutations et {available.length - 2} leçons, avec exercices corrigés,

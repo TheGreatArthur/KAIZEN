@@ -39,7 +39,9 @@ export function SettingsPanel() {
   return (
     <div className="flex flex-col gap-6">
       {status && !status.persistent && (
-        <p className="rounded-lg bg-warning-soft p-3 text-sm">Le stockage local est indisponible (navigation privée ?) : la progression sera perdue à la fermeture.</p>
+        <p className="rounded-lg bg-warning-soft p-3 text-sm">
+          Le stockage local est indisponible (navigation privée ?) : la progression sera perdue à la fermeture.
+        </p>
       )}
       {status?.warning && <p className="rounded-lg bg-warning-soft p-3 text-sm">{status.warning}</p>}
       {status?.saveError && <p className="rounded-lg bg-error-soft p-3 text-sm">{status.saveError}</p>}
@@ -50,7 +52,15 @@ export function SettingsPanel() {
         </h2>
         <label className="flex flex-col gap-1">
           <span className="font-medium">Seuil de réussite des micro-examens : {p.preferences.examThreshold} %</span>
-          <input type="range" min={50} max={100} step={5} value={p.preferences.examThreshold} onChange={(e) => set({ examThreshold: Number(e.target.value) })} className="min-h-11" />
+          <input
+            type="range"
+            min={50}
+            max={100}
+            step={5}
+            value={p.preferences.examThreshold}
+            onChange={(e) => set({ examThreshold: Number(e.target.value) })}
+            className="min-h-11"
+          />
         </label>
         <label className="flex min-h-11 items-center gap-2">
           <input type="checkbox" checked={p.preferences.showRomaji} onChange={(e) => set({ showRomaji: e.target.checked })} />
@@ -62,7 +72,11 @@ export function SettingsPanel() {
         </label>
         <label className="flex flex-col gap-1">
           <span className="font-medium">Tolérance du tracé</span>
-          <select className="field sm:w-60" value={p.preferences.handwritingTolerance} onChange={(e) => set({ handwritingTolerance: e.target.value as Preferences["handwritingTolerance"] })}>
+          <select
+            className="field sm:w-60"
+            value={p.preferences.handwritingTolerance}
+            onChange={(e) => set({ handwritingTolerance: e.target.value as Preferences["handwritingTolerance"] })}
+          >
             <option value="easy">Facile</option>
             <option value="normal">Normale</option>
             <option value="strict">Stricte</option>
@@ -99,7 +113,9 @@ export function SettingsPanel() {
             }}
           />
         </div>
-        <div aria-live="polite">{message && <p className={`rounded-lg p-3 text-sm ${message.ok ? "bg-success-soft" : "bg-error-soft"}`}>{message.text}</p>}</div>
+        <div aria-live="polite">
+          {message && <p className={`rounded-lg p-3 text-sm ${message.ok ? "bg-success-soft" : "bg-error-soft"}`}>{message.text}</p>}
+        </div>
         {!confirmReset ? (
           <button type="button" className="btn self-start" onClick={() => setConfirmReset(true)}>
             Réinitialiser la progression…

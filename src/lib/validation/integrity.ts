@@ -69,16 +69,14 @@ export function checkIntegrity(modules: LessonModule[], knownCharacterIds: Reado
     exercises.forEach((e) => register("exercice", e.id));
     if (exam) register("examen", exam.id);
 
-    for (const p of lesson.prerequisiteIds)
-      if (!lessonIds.has(p)) add("broken-reference", lesson.id, `prérequis inconnu ${p}`);
+    for (const p of lesson.prerequisiteIds) if (!lessonIds.has(p)) add("broken-reference", lesson.id, `prérequis inconnu ${p}`);
 
     const sectionIds = new Set(lesson.sections.map((s) => s.id));
     for (const c of concepts) {
       if (c.lessonId !== lesson.id) add("broken-reference", c.id, `notion rattachée à ${c.lessonId} dans ${lesson.id}`);
       if (c.sectionId && !sectionIds.has(c.sectionId)) add("broken-reference", c.id, `section inconnue ${c.sectionId}`);
     }
-    for (const v of vocabulary)
-      if (v.lessonId !== lesson.id) add("broken-reference", v.id, `vocabulaire rattaché à ${v.lessonId} dans ${lesson.id}`);
+    for (const v of vocabulary) if (v.lessonId !== lesson.id) add("broken-reference", v.id, `vocabulaire rattaché à ${v.lessonId} dans ${lesson.id}`);
 
     const referencedVocab = new Set(lesson.vocabularyIds);
     for (const s of lesson.sections)
@@ -88,8 +86,7 @@ export function checkIntegrity(modules: LessonModule[], knownCharacterIds: Reado
           if (!vocabIds.has(v)) add("broken-reference", `${lesson.id}#${s.id}`, `vocabulaire inconnu ${v}`);
         }
     for (const v of lesson.vocabularyIds) if (!vocabIds.has(v)) add("broken-reference", lesson.id, `vocabulaire inconnu ${v}`);
-    for (const v of vocabulary)
-      if (!referencedVocab.has(v.id)) add("unreferenced-content", v.id, "vocabulaire affiché dans aucune section de la leçon");
+    for (const v of vocabulary) if (!referencedVocab.has(v.id)) add("unreferenced-content", v.id, "vocabulaire affiché dans aucune section de la leçon");
 
     const listed = new Set(lesson.exerciseIds);
     const own = new Map(exercises.map((e) => [e.id, e]));
@@ -104,23 +101,18 @@ export function checkIntegrity(modules: LessonModule[], knownCharacterIds: Reado
       if (!e.correction.acceptedAnswers.some((a) => a.trim())) add("missing-answer", e.id, "aucune réponse attendue");
       if (!e.correction.explanation.trim()) add("missing-answer", e.id, "explication vide");
       if (e.type === "choice")
-        for (const a of e.correction.acceptedAnswers)
-          if (!e.choices.includes(a)) add("missing-answer", e.id, `réponse « ${a} » absente des choix`);
+        for (const a of e.correction.acceptedAnswers) if (!e.choices.includes(a)) add("missing-answer", e.id, `réponse « ${a} » absente des choix`);
       if (e.type === "fill") {
         const blanks = [...e.template.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
         if (blanks.length !== e.blanks.length || blanks.some((n) => n >= e.blanks.length))
           add("missing-answer", e.id, "le nombre de trous ne correspond pas au gabarit");
         e.blanks.forEach((b, i) => {
-          if (b.choices && !b.accepted.some((a) => b.choices!.includes(a)))
-            add("missing-answer", e.id, `trou ${i} : aucune réponse acceptée parmi les choix`);
+          if (b.choices && !b.accepted.some((a) => b.choices!.includes(a))) add("missing-answer", e.id, `trou ${i} : aucune réponse acceptée parmi les choix`);
         });
       }
-      if (e.type === "match" && new Set(e.pairs.map((p) => p.left)).size !== e.pairs.length)
-        add("invalid-pattern", e.id, "paires en double à gauche");
-      if (e.type === "dialogue" && !e.lines.some((l) => "accepted" in l))
-        add("missing-answer", e.id, "dialogue sans réplique à produire");
-      if (e.type === "handwriting" && !knownCharacterIds.has(e.characterId))
-        add("broken-reference", e.id, `caractère inconnu ${e.characterId}`);
+      if (e.type === "match" && new Set(e.pairs.map((p) => p.left)).size !== e.pairs.length) add("invalid-pattern", e.id, "paires en double à gauche");
+      if (e.type === "dialogue" && !e.lines.some((l) => "accepted" in l)) add("missing-answer", e.id, "dialogue sans réplique à produire");
+      if (e.type === "handwriting" && !knownCharacterIds.has(e.characterId)) add("broken-reference", e.id, `caractère inconnu ${e.characterId}`);
       for (const p of answerPatterns(e)) {
         const err = patternSyntaxError(p);
         if (err) add("invalid-pattern", e.id, `${err} dans « ${p} »`);
@@ -140,13 +132,10 @@ export function checkIntegrity(modules: LessonModule[], knownCharacterIds: Reado
         else if (e.usage === "practice") add("invalid-exam", exam.id, `question réservée à l'entraînement : ${id}`);
       });
       if (new Set(exam.questionIds).size !== exam.questionIds.length) add("invalid-exam", exam.id, "question en double");
-      if (exam.questionIds.length <= exam.questionCount)
-        add("invalid-exam", exam.id, "réserve trop petite pour varier les questions entre deux tentatives");
-      if (!pool.some((e) => e?.usage === "exam"))
-        add("invalid-exam", exam.id, "aucune application nouvelle réservée à l'examen");
+      if (exam.questionIds.length <= exam.questionCount) add("invalid-exam", exam.id, "réserve trop petite pour varier les questions entre deux tentatives");
+      if (!pool.some((e) => e?.usage === "exam")) add("invalid-exam", exam.id, "aucune application nouvelle réservée à l'examen");
       for (const e of exercises)
-        if (e.usage === "exam" && !exam.questionIds.includes(e.id))
-          add("unreferenced-content", e.id, "exercice d'examen absent de la réserve");
+        if (e.usage === "exam" && !exam.questionIds.includes(e.id)) add("unreferenced-content", e.id, "exercice d'examen absent de la réserve");
     }
   }
   return issues;

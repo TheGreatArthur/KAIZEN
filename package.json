@@ -10,7 +10,11 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test --trace off",
+    "manifest": "WRITE_MANIFEST=1 vitest run tests/content",
+    "format": "prettier --write src tests *.ts",
+    "format:check": "prettier --check src tests *.ts"
   },
   "dependencies": {
     "next": "16.4.3",

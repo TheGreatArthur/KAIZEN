@@ -32,7 +32,16 @@ export function drawExamQuestions(exam: MicroExam, pool: Exercise[], previousIds
   const byId = new Map(pool.map((e) => [e.id, e]));
   const candidates = exam.questionIds.map((id) => byId.get(id)).filter((e): e is Exercise => !!e);
   const previous = new Set(previousIds);
-  const ordered = [...shuffled(candidates.filter((e) => !previous.has(e.id)), random), ...shuffled(candidates.filter((e) => previous.has(e.id)), random)];
+  const ordered = [
+    ...shuffled(
+      candidates.filter((e) => !previous.has(e.id)),
+      random,
+    ),
+    ...shuffled(
+      candidates.filter((e) => previous.has(e.id)),
+      random,
+    ),
+  ];
   const count = Math.min(exam.questionCount, ordered.length);
   const picked = ordered.slice(0, count);
   if (!picked.some((e) => e.usage === "exam")) {
