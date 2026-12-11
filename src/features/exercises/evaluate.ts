@@ -1,5 +1,6 @@
 import { type AnswerStatus, checkText, type HintCode, type TextKind } from "@/lib/corrections/check";
 import { canonicalAnswer } from "@/lib/corrections/patterns";
+import { widenJapaneseAnswers } from "@/lib/corrections/tolerance";
 import type { ReadingDictionary } from "@/lib/japanese/normalize";
 import type { Exercise } from "@/types/content";
 
@@ -92,7 +93,9 @@ export function evaluate(e: Exercise, a: AnswerValue, dictionary: ReadingDiction
   }
 
   if (e.type === "text" && a.type === "text") {
-    const r = checkText(a.value, e.correction.acceptedAnswers, e.answerKind, { open: e.open, dictionary, acceptDigits: e.acceptDigits });
+    const accepted =
+      e.answerKind === "japanese" ? [...e.correction.acceptedAnswers, ...widenJapaneseAnswers(e.correction.acceptedAnswers, e.prompt)] : e.correction.acceptedAnswers;
+    const r = checkText(a.value, accepted, e.answerKind, { open: e.open, dictionary, acceptDigits: e.acceptDigits });
     return {
       ...base,
       status: r.status,
@@ -147,7 +150,12 @@ export function evaluate(e: Exercise, a: AnswerValue, dictionary: ReadingDiction
     e.lines.forEach((l, i) => {
       if (!("accepted" in l)) return;
       const given = a.values[i] ?? "";
-      const r = checkText(given, l.accepted, "japanese", { dictionary });
+      const question = e.lines
+        .slice(0, i)
+        .reverse()
+        .find((q) => !("accepted" in q));
+      const prompt = question && "japanese" in question ? question.japanese : undefined;
+      const r = checkText(given, [...l.accepted, ...widenJapaneseAnswers(l.accepted, prompt)], "japanese", { dictionary });
       r.hints.forEach((h) => hints.add(h));
       parts.push({ label: `${l.speaker} : ${l.cue}`, status: r.status, given, expected: canonicalAnswer(l.accepted[0]) });
     });

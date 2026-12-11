@@ -10,7 +10,7 @@ const monthExercises: ExerciseDraft[] = [4, 9, 11, 8, 12].map((m, i) => ({
   type: "text",
   answerKind: "japanese",
   open: false,
-  instruction: `Le calendrier montré est celui de ${MONTH_FR[m]}. Répondez.`,
+  instruction: `Le calendrier montré est celui ${/^[aeiouyéèh]/.test(MONTH_FR[m]) ? "d'" : "de "}${MONTH_FR[m]}. Répondez.`,
   prompt: "なんがつ ですか。",
   correction: {
     acceptedAnswers: [`${monthReading(m)}です`],
@@ -34,7 +34,7 @@ const dateExercises: ExerciseDraft[] = (
   type: "text",
   answerKind: "japanese",
   open: false,
-  instruction: `Sur le calendrier de ${MONTH_FR[m]}, le ${d} est entouré. Répondez.`,
+  instruction: `Sur le calendrier ${/^[aeiouyéèh]/.test(MONTH_FR[m]) ? "d'" : "de "}${MONTH_FR[m]}, le ${d} est entouré. Répondez.`,
   prompt: "なんがつ なんにち ですか。",
   correction: {
     acceptedAnswers: [`${dateReading(m, d)}です`],

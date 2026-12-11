@@ -31,7 +31,7 @@ const hoursExercises: ExerciseDraft[] = PLACES.map(([n, place, fr, a, b, c, d]) 
     type: "text",
     answerKind: "japanese",
     open: false,
-    instruction: `Répondez avec les horaires de ${fr} : ${fmt(a)} ~ ${fmt(b)}${c && d ? ` et ${fmt(c)} ~ ${fmt(d)}` : ""}.`,
+    instruction: `Horaires ${fr.replace(/^le /, "du ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} : ${fmt(a)} ~ ${fmt(b)}${c && d ? ` et ${fmt(c)} ~ ${fmt(d)}` : ""}.`,
     prompt: `${place}は、なんじから なんじまでですか。`,
     placeholder: "ごぜん…じから ごご…じまでです",
     correction: {
@@ -65,7 +65,7 @@ const figuresExercises: ExerciseDraft[] = DIGIT_TIMES.map(([n, kana, h]) => ({
   prompt: `いま、${kana}です。`,
   audio: `いま、${kana}です。`,
   correction: {
-    acceptedAnswers: [`${h}( )[h|heures|00|h00|heures 00|heure|]`, `${h + 12}( )[h|heures|00|h00|]`, `0${h}( )[00|h|h00]`],
+    acceptedAnswers: [`(il est )[${h}|${h + 12}${h < 10 ? `|0${h}` : ""}]( )[h|heure|heures|00|h( )00|heure( )00|heures( )00|]`],
     explanation: `${kana} = ${h} heures (ou ${h + 12} h).${h === 4 ? " Attention : 4 heures se dit よじ (pas よんじ)." : h === 9 ? " Attention : 9 heures se dit くじ (pas きゅうじ)." : ""}`,
   },
   conceptIds: ["l04-time"],

@@ -81,7 +81,7 @@ const countObjectExercises: ExerciseDraft[] = COUNT_OBJECTS.map(([name, fr, n], 
   instruction: `Comptez comme dans l'exemple (りんご / 3 → りんご みっつ) : ${n} × ${fr}.`,
   prompt: `${name} ／ ${n}`,
   glossary: [{ japanese: name, french: fr }],
-  correction: { acceptedAnswers: [`${name}${tsuCounter(n)}`], explanation: `${n} = ${tsuCounter(n)} : ${name} ${tsuCounter(n)}.` },
+  correction: { acceptedAnswers: [`${name}[を|が|]${tsuCounter(n)}([です|ください])`], explanation: `${n} = ${tsuCounter(n)} : ${name} ${tsuCounter(n)}.` },
   conceptIds: ["l09-tsu-counter"],
   difficulty: n === 10 || n === 9 ? 2 : 1,
   source: pdf([49], "L9-ex2", `Item ${i + 1}`),
@@ -102,6 +102,8 @@ const HOMEWORK: [n: number, adj: string, noun: string, nounFr: string, other?: s
   [10, "きれいな", "はな", "fleur"],
 ];
 
+const ARTICLE: Record<string, string> = { "maison": "une", "appareil photo": "un", "viande": "de la", "film": "un", "poisson": "un", "mandarine": "une", "pomme": "une", "sac": "un", "télévision": "une", "fleur": "une" };
+
 const stem = (adj: string) => (adj.endsWith("な") ? adj.slice(0, -1) : adj);
 
 const homeworkExercises: ExerciseDraft[] = HOMEWORK.map(([n, adj, noun, nounFr, other]) => ({
@@ -110,10 +112,10 @@ const homeworkExercises: ExerciseDraft[] = HOMEWORK.map(([n, adj, noun, nounFr, 
   instruction: `Pratiquez le dialogue de l'exemple avec : ${adj} ／ ${noun} (${nounFr})${other ? ` ／ ${other}` : " (le troisième élément n'est pas imprimé dans le PDF)"}.`,
   glossary: [{ japanese: noun, french: nounFr }],
   lines: [
-    { speaker: "A", cue: `Remarquez que c'est un(e) ${nounFr} ${adj} (n'est-ce pas ?).`, accepted: [`これは(、)${adj}${noun}ですね`] },
+    { speaker: "A", cue: `Remarquez que c'est ${ARTICLE[nounFr] ?? ""} ${nounFr} ${adj}, n'est-ce pas ?`, accepted: [`これは(、)${adj}${noun}ですね`] },
     {
       speaker: "B",
-      cue: "Acquiescez, puis demandez ce qu'il en est de celui/celle de votre interlocuteur.",
+      cue: "Acquiescez, puis demandez ce qu'il en est du sien.",
       accepted: [`ええ(、)${stem(adj)}です(。)その${noun}は(、)どうですか`, `はい(、)${stem(adj)}です(。)その${noun}は(、)どうですか`],
     },
     ...(other ? [{ speaker: "A", cue: `Répondez que le vôtre est ${other}.`, accepted: [`この${noun}は(、)${other}です`] }] : []),
