@@ -1,99 +1,66 @@
-/* Hallmark · checked: 2026-11-05 · genre: playful (inferred: a friendly kana learning app)
- * floor: 0 FAIL · fixed: 11 (1, 7a, 10a, 19, 34, 40, 41, 48, 49a, 54, 63) · structural: 3 printed (3, 8, 58)
- * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 29 · two fixed radial blooms, never animated, behind the glass nav · the Liquid Glass capsule of Kaizen needs coloured light to refract over Hiragana, Katakana and Kanji pages; the blooms vanish under reduced transparency */
-/* Hallmark · waive 39b · each kana column is a 373px checkbox holding five kana · in Lecture and Calligraphie the Hiragana selector picks a whole column at once, Katakana and Kanji will reuse it */
-/* Hallmark · dismissed 41 · our accent-ink is the accent set as text on paper, never text on the accent fill; labels on the fill use on-accent at 5:1 or more */
-/* Hallmark · answered F24 · the hairline on .glass is the material's specular rim, the Liquid Glass edge the capsule is built from */
 @import "tailwindcss";
 
+/* Plain, readable surfaces. No gradients, no translucency: content first. */
 :root {
-  --bg: #faf7f2;
-  --card: #fffdfa;
-  --card-muted: #f3eee6;
-  --ink: #1f1b16;
-  --muted: #645b51;
-  --line: #e7dfd3;
-  --accent: #d7263d;
-  --accent-ink: #b51d31;
-  --accent-soft: #fbe3e6;
+  --bg: #faf8f5;
+  --card: #ffffff;
+  --card-muted: #f2efea;
+  --ink: #1c1a17;
+  --muted: #5f5850;
+  --line: #ddd6cc;
+  --accent: #c21f36;
+  --accent-ink: #a51a2e;
+  --accent-soft: #fbe6e9;
   --accent-fill: #c21f36;
-  --on-accent: #fff8f6;
-  --success: #2e9e5b;
-  --success-ink: #1d7341;
-  --success-soft: #dcf2e5;
-  --error: #d7263d;
-  --error-ink: #b51d31;
-  --error-soft: #fbe3e6;
-  --warning: #d97a00;
-  --shadow: 0 1px 2px rgb(31 27 22 / 0.04), 0 4px 16px rgb(31 27 22 / 0.06);
+  --on-accent: #ffffff;
+  --success: #2a8a50;
+  --success-ink: #1d6b3d;
+  --success-soft: #def1e5;
+  --error: #c21f36;
+  --error-ink: #a51a2e;
+  --error-soft: #fbe6e9;
+  --warning: #b86200;
+  --warning-ink: #8a4a00;
+  --warning-soft: #fcefdc;
   --selection: #f7c9cf;
 
   /* The writing sheet stays paper-light in both modes, like a real practice sheet. */
   --sheet: #fffdfa;
-  --sheet-ink: #1f1b16;
+  --sheet-ink: #1c1a17;
   --sheet-rule: #ddd3c6;
   --sheet-model: #e4ddd3;
-  --sheet-edge: rgb(31 27 22 / 0.06);
-  --sheet-correct: #2e9e5b;
-  --sheet-warn: #e08a00;
-  --sheet-wrong: #d7263d;
+  --sheet-edge: rgb(28 26 23 / 0.08);
+  --sheet-correct: #2a8a50;
+  --sheet-warn: #d07c00;
+  --sheet-wrong: #c21f36;
 
-  /* Liquid Glass (web adaptation): glass is for the navigation layer and controls only, never content. */
-  --glass-bg: rgb(255 253 250 / 0.55);
-  --glass-bg-hover: rgb(255 253 250 / 0.78);
-  --glass-border: rgb(255 253 250 / 0.7);
-  --glass-edge: rgb(31 27 22 / 0.08);
-  --glass-highlight: rgb(255 253 250 / 0.9);
-  --glass-shadow: 0 1px 1px rgb(31 27 22 / 0.04), 0 8px 24px rgb(31 27 22 / 0.08);
-  --glass-shadow-sm: 0 2px 8px rgb(31 27 22 / 0.06);
-  --glass-tint: rgb(194 31 54 / 0.93);
-  --glass-tint-hover: rgb(170 26 46 / 0.95);
-  --glass-tint-border: rgb(255 248 246 / 0.28);
-  --glass-tint-highlight: rgb(255 248 246 / 0.35);
-  --glass-tint-shadow: 0 4px 16px rgb(194 31 54 / 0.26);
-  --bloom-1: rgb(215 38 61 / 0.16);
-  --bloom-2: rgb(217 122 0 / 0.12);
-
-  --font-display: var(--font-zen-maru), "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15120f;
-    --card: #221e1a;
-    --card-muted: #2c2722;
-    --ink: #f4eee6;
-    --muted: #b8ad9f;
-    --line: #3a332c;
+    --bg: #161412;
+    --card: #211e1b;
+    --card-muted: #2b2723;
+    --ink: #f2ede6;
+    --muted: #b5aa9c;
+    --line: #3d3630;
     --accent: #e8475b;
-    --accent-ink: #ff8a98;
-    --accent-soft: #4a1e25;
-    --accent-fill: #bf2a3c;
-    --success: #3fb56f;
-    --success-ink: #7ddba1;
-    --success-soft: #173826;
+    --accent-ink: #ff8f9c;
+    --accent-soft: #46202a;
+    --accent-fill: #b8283b;
+    --success: #43b471;
+    --success-ink: #84dca6;
+    --success-soft: #193a28;
     --error: #e8475b;
-    --error-ink: #ff8a98;
-    --error-soft: #4a1e25;
-    --warning: #f0a030;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --error-ink: #ff8f9c;
+    --error-soft: #46202a;
+    --warning: #eca23a;
+    --warning-ink: #f4c27a;
+    --warning-soft: #3d2c14;
     --selection: #6b2a33;
     --sheet-edge: rgb(0 0 0 / 0.3);
-
-    --glass-bg: rgb(52 46 40 / 0.55);
-    --glass-bg-hover: rgb(70 62 54 / 0.72);
-    --glass-border: rgb(255 248 240 / 0.14);
-    --glass-edge: rgb(0 0 0 / 0.45);
-    --glass-highlight: rgb(255 248 240 / 0.2);
-    --glass-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
-    --glass-shadow-sm: 0 2px 8px rgb(0 0 0 / 0.25);
-    --glass-tint: rgb(191 42 60 / 0.92);
-    --glass-tint-hover: rgb(170 34 50 / 0.95);
-    --glass-tint-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
-    --bloom-1: rgb(232 71 91 / 0.3);
-    --bloom-2: rgb(240 160 48 / 0.18);
     color-scheme: dark;
   }
 }
@@ -117,26 +84,13 @@
   --color-error-ink: var(--error-ink);
   --color-error-soft: var(--error-soft);
   --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
   --color-sheet: var(--sheet);
   --color-sheet-ink: var(--sheet-ink);
   --color-sheet-edge: var(--sheet-edge);
-  --shadow-card: var(--shadow);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-jp: var(--font-zen-maru), "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
-  --animate-pop: pop 260ms ease-out;
-  --animate-shake: shake 300ms ease-in-out;
-}
-
-@keyframes pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.07); }
-  100% { transform: scale(1); }
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 html,
@@ -144,13 +98,10 @@ body {
   overflow-x: clip;
 }
 
-html {
-  scrollbar-color: var(--line) var(--bg);
-}
-
 body {
   background: var(--bg);
   color: var(--ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 ::selection {
@@ -158,118 +109,73 @@ body {
   color: var(--ink);
 }
 
-/* Inter stays the body face; headings take the rounded Japanese face so the page speaks with one voice. */
 h1,
-h2 {
-  font-family: var(--font-display);
+h2,
+h3 {
   text-wrap: balance;
   overflow-wrap: break-word;
-  min-width: 0;
 }
 
-/* Two fixed blooms behind the app so the glass has light to bend (waiver 29 in the stamp). */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40rem 28rem at 10% -6%, var(--bloom-1), transparent 70%),
-    radial-gradient(36rem 26rem at 95% 6%, var(--bloom-2), transparent 70%);
+/* iOS Safari zooms on inputs under 16px. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
 }
 
 @layer components {
-  /* .regular glass surface */
-  .glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      0 0 0 0.5px var(--glass-edge),
-      var(--glass-shadow);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
   }
 
-  /* .buttonStyle(.glass): secondary actions */
-  .btn-glass {
-    white-space: nowrap;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      0 0 0 0.5px var(--glass-edge),
-      var(--glass-shadow-sm);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
-    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  .btn,
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-weight: 500;
+    text-align: center;
+    touch-action: manipulation;
+    transition: background-color 120ms ease;
   }
-  .btn-glass:hover:not(:disabled) {
-    background: var(--glass-bg-hover);
+  .btn:hover:not(:disabled) {
+    background: var(--card-muted);
   }
-
-  /* .buttonStyle(.glassProminent): the primary action, tinted glass */
-  .btn-glass-prominent {
-    white-space: nowrap;
+  .btn-primary {
     color: var(--on-accent);
-    background: var(--glass-tint);
-    border: 1px solid var(--glass-tint-border);
-    box-shadow:
-      inset 0 1px 0 var(--glass-tint-highlight),
-      var(--glass-tint-shadow);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
-    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    font-weight: 600;
   }
-  .btn-glass-prominent:hover:not(:disabled) {
-    background: var(--glass-tint-hover);
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(0.93);
   }
-  .btn-glass-prominent:disabled {
-    color: var(--muted);
-    background: var(--glass-bg);
-    border-color: var(--glass-border);
-    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 0 0.5px var(--glass-edge);
-  }
-
-  /* .interactive(): gentle press feedback */
-  .btn-glass:active:not(:disabled),
-  .btn-glass-prominent:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-  .btn-glass:disabled,
-  .btn-glass-prominent:disabled {
+  .btn:disabled,
+  .btn-primary:disabled {
     cursor: not-allowed;
+    opacity: 0.5;
   }
-  .btn-glass:disabled {
-    opacity: 0.6;
-  }
-}
 
-/* Reduced transparency, increased contrast, or no backdrop-filter: solid surfaces. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass,
-  .btn-glass {
+  .field {
+    min-height: 44px;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
     background: var(--card);
-    border-color: var(--line);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    color: var(--ink);
   }
-  .btn-glass-prominent:not(:disabled) {
-    background: var(--accent-fill);
-  }
-  body::before {
-    display: none;
-  }
-}
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  .btn-glass {
-    background: var(--card);
-  }
-  .btn-glass-prominent:not(:disabled) {
-    background: var(--accent-fill);
+  .prose-lesson p + p {
+    margin-top: 0.75rem;
   }
 }
 
@@ -279,8 +185,14 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
   }
+}
+
+[data-romaji="off"] .romaji {
+  display: none;
 }

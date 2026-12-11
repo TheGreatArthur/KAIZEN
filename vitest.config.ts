@@ -7,7 +7,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts"],
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     coverage: { include: ["src/services/**", "src/repositories/**", "src/domain/**", "src/data/**"] },
   },
 });
