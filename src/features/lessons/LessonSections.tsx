@@ -1,6 +1,7 @@
 import { getVocabulary } from "@/content";
 import { VOCABULARY_DRAWINGS } from "@/content/vocabulary-drawings";
 import type { JapaneseText, LessonSection } from "@/types/content";
+import { JaText } from "@/components/JaText";
 import { SpeakButton } from "@/components/SpeakButton";
 import { Drawing } from "@/features/illustrations/Drawing";
 import { Illustration } from "@/features/illustrations/Scene";
@@ -12,7 +13,7 @@ function JapaneseLine({ item, size = "text-lg" }: { item: JapaneseText; size?: s
     <div className="flex flex-col gap-0.5">
       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span lang="ja" className={`font-jp ${size}`}>
-          {item.japanese}
+          <JaText text={item.japanese} romaji={!item.romaji} />
         </span>
         <SpeakButton text={item.japanese} compact />
       </span>
@@ -28,7 +29,9 @@ function Body({ section }: { section: LessonSection }) {
       return (
         <div className="prose-lesson">
           {section.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i}>
+              <JaText text={p} />
+            </p>
           ))}
         </div>
       );
@@ -38,7 +41,7 @@ function Body({ section }: { section: LessonSection }) {
           <ul className="flex flex-col gap-1.5 rounded-2xl border-l-[3px] border-accent bg-accent-soft/60 px-4 py-3">
             {section.rules.map((r, i) => (
               <li key={i} className="font-jp">
-                {r}
+                <JaText text={r} />
               </li>
             ))}
           </ul>
@@ -67,14 +70,18 @@ function Body({ section }: { section: LessonSection }) {
       const speakers = [...new Set(section.lines.map((l) => l.speaker))];
       return (
         <div className="flex flex-col gap-3">
-          {section.context && <p className="text-sm text-muted">{section.context}</p>}
+          {section.context && (
+            <p className="text-sm text-muted">
+              <JaText text={section.context} />
+            </p>
+          )}
           <ol className="flex flex-col gap-2.5">
             {section.lines.map((l, i) => {
               const right = speakers.indexOf(l.speaker) % 2 === 1;
               return (
                 <li key={i} className={`flex flex-col gap-1 ${right ? "items-end text-right" : "items-start"}`}>
                   <span lang="ja" className="px-1 font-jp text-xs font-semibold text-muted">
-                    {l.speaker}
+                    <JaText text={l.speaker} />
                   </span>
                   <div
                     className={`max-w-[92%] rounded-3xl px-4 py-2.5 sm:max-w-[80%] ${right ? "rounded-br-lg bg-accent-soft" : "rounded-bl-lg bg-card-muted"}`}
@@ -88,7 +95,9 @@ function Body({ section }: { section: LessonSection }) {
         </div>
       );
     }
-    case "table":
+    case "table": {
+      // Tables that already spell the readings (romaji column or latin in the cell) get no extra line.
+      const spelled = section.columns.some((c) => /romaji/i.test(c));
       return (
         <div className="-mx-1 overflow-x-auto px-1">
           <table className="w-full min-w-max border-separate border-spacing-0 text-sm">
@@ -111,7 +120,7 @@ function Body({ section }: { section: LessonSection }) {
                       lang={HAS_KANA.test(cell) ? "ja" : undefined}
                       className={`px-3 py-2 align-top first:rounded-l-xl last:rounded-r-xl ${HAS_KANA.test(cell) ? "font-jp text-base" : ""}`}
                     >
-                      {cell}
+                      <JaText text={cell} romaji={!spelled && !/[a-zâêîôû]/i.test(cell)} />
                     </td>
                   ))}
                 </tr>
@@ -120,6 +129,7 @@ function Body({ section }: { section: LessonSection }) {
           </table>
         </div>
       );
+    }
     case "vocabulary":
       return (
         <ul className="grid gap-2 sm:grid-cols-2">
@@ -137,7 +147,7 @@ function Body({ section }: { section: LessonSection }) {
                 <span className="flex min-w-0 flex-col">
                   <span className="flex flex-wrap items-center gap-x-2">
                     <span lang="ja" className="font-jp text-lg">
-                      {v.japanese}
+                      <JaText text={v.japanese} romaji={!v.romaji} />
                     </span>
                     <SpeakButton text={v.reading} compact />
                   </span>
@@ -153,7 +163,11 @@ function Body({ section }: { section: LessonSection }) {
       return (
         <div className="flex flex-col gap-2">
           <Illustration illustration={section.illustration} />
-          {section.illustration.caption && <p className="text-sm text-muted">{section.illustration.caption}</p>}
+          {section.illustration.caption && (
+            <p className="text-sm text-muted">
+              <JaText text={section.illustration.caption} />
+            </p>
+          )}
         </div>
       );
     case "note":
@@ -161,7 +175,7 @@ function Body({ section }: { section: LessonSection }) {
         <p
           className={`rounded-2xl border-l-[3px] px-4 py-3 text-sm ${section.tone === "warning" ? "border-warning bg-warning-soft" : "border-indigo bg-card-muted"}`}
         >
-          {section.text}
+          <JaText text={section.text} />
         </p>
       );
   }
@@ -176,7 +190,7 @@ export function LessonSections({ sections }: { sections: LessonSection[] }) {
       {sections.map((s) => (
         <section key={s.id} id={s.id} aria-labelledby={`h-${s.id}`} className="card scroll-mt-24 p-4 sm:p-6">
           <h2 id={`h-${s.id}`} className="mb-4 font-display text-lg font-semibold tracking-tight">
-            {cleanTitle(s.title)}
+            <JaText text={cleanTitle(s.title)} />
           </h2>
           <Body section={s} />
         </section>

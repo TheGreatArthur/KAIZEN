@@ -6,6 +6,7 @@ import { AudioNotice } from "@/components/SpeakButton";
 import { getModule, neighbours } from "@/content";
 import { LessonSections } from "@/features/lessons/LessonSections";
 import { LessonTracker } from "@/features/lessons/LessonStatus";
+import { JaText } from "@/components/JaText";
 import { RomajiScope, RomajiToggle } from "@/features/lessons/RomajiScope";
 import { lessonParams, moduleFrom } from "./lesson-params";
 
@@ -45,7 +46,7 @@ export default async function LessonPage({ params }: PageProps<"/cours/[lessonId
   );
 
   return (
-    <>
+    <RomajiScope>
       <PageHeader
         eyebrow={eyebrow}
         title={lesson.title}
@@ -69,15 +70,15 @@ export default async function LessonPage({ params }: PageProps<"/cours/[lessonId
             {lesson.objectives.map((o) => (
               <li key={o} className="flex gap-3">
                 <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {o}
+                <span>
+                  <JaText text={o} />
+                </span>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <RomajiScope>
-        <LessonSections sections={lesson.sections} />
-      </RomajiScope>
+      <LessonSections sections={lesson.sections} />
       <section className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6" aria-label="Suite">
         {actions}
         <nav aria-label="Leçons voisines" className="flex flex-wrap gap-2">
@@ -93,6 +94,6 @@ export default async function LessonPage({ params }: PageProps<"/cours/[lessonId
           )}
         </nav>
       </section>
-    </>
+    </RomajiScope>
   );
 }

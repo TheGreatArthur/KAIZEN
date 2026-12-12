@@ -2,6 +2,8 @@ import { HINT_TEXT, type AnswerStatus } from "@/lib/corrections/check";
 import { displayPattern } from "@/lib/corrections/patterns";
 import type { Exercise } from "@/types/content";
 import type { Evaluation } from "./evaluate";
+import { JaText } from "@/components/JaText";
+import { romajiAllowed } from "./romaji";
 
 export const STATUS_LABEL: Record<AnswerStatus, string> = {
   correct: "Correct",
@@ -41,7 +43,18 @@ function VerdictMark({ status }: { status: AnswerStatus }) {
 }
 
 /** Correction panel: verdict, expected answer, accepted variants, explanation, rule and hints. */
-export function Correction({ exercise, evaluation, given }: { exercise: Exercise; evaluation: Evaluation; given?: string }) {
+export function Correction({
+  exercise,
+  evaluation,
+  given,
+  showRomaji = true,
+}: {
+  exercise: Exercise;
+  evaluation: Evaluation;
+  given?: string;
+  showRomaji?: boolean;
+}) {
+  const r = showRomaji && romajiAllowed(exercise);
   const variants = exercise.type === "text" || exercise.type === "choice" ? exercise.correction.acceptedAnswers.map(displayPattern) : [];
   const status = evaluation.status;
   return (
@@ -60,7 +73,7 @@ export function Correction({ exercise, evaluation, given }: { exercise: Exercise
         <p className="mt-1">
           Réponse attendue :{" "}
           <strong lang="ja" className="font-jp">
-            {evaluation.expected}
+            <JaText text={evaluation.expected} romaji={r} />
           </strong>
         </p>
       )}
@@ -70,7 +83,7 @@ export function Correction({ exercise, evaluation, given }: { exercise: Exercise
             <li key={p.label}>
               <span aria-hidden>{p.status === "correct" ? "✓" : p.status === "incorrect" ? "✗" : "?"}</span> {p.label} :{" "}
               <strong lang="ja" className="font-jp">
-                {p.expected}
+                <JaText text={p.expected} romaji={r} />
               </strong>
               {p.status !== "correct" && p.given && <span className="text-muted"> (vous : {p.given})</span>}
             </li>
@@ -88,11 +101,13 @@ export function Correction({ exercise, evaluation, given }: { exercise: Exercise
           <p className="text-xs text-muted">(…) facultatif · [a|b] au choix</p>
         </details>
       )}
-      <p className="mt-2 text-sm">{exercise.correction.explanation}</p>
+      <p className="mt-2 text-sm">
+        <JaText text={exercise.correction.explanation} romaji={r} />
+      </p>
       {exercise.correction.rule && (
         <p className="mt-1 text-sm">
           <span className="font-semibold">Règle : </span>
-          {exercise.correction.rule}
+          <JaText text={exercise.correction.rule} romaji={r} />
         </p>
       )}
       {evaluation.hints.map((h) => (

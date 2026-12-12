@@ -7,6 +7,8 @@ import type { Tolerance } from "@/features/kana/handwriting/strokeMatcher";
 import type { Exercise } from "@/types/content";
 import type { AnswerValue } from "./evaluate";
 import { HandwritingInput } from "./HandwritingInput";
+import { JaText } from "@/components/JaText";
+import { romajiAllowed } from "./romaji";
 import { Illustration } from "@/features/illustrations/Scene";
 
 function hash(text: string): number {
@@ -45,12 +47,14 @@ function placeholderFor(e: Exercise): string {
 export function ExercisePrompt({ exercise, showRomaji }: { exercise: Exercise; showRomaji: boolean }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="font-medium">{exercise.instruction}</p>
+      <p className="font-medium">
+        <JaText text={exercise.instruction} romaji={showRomaji && romajiAllowed(exercise)} />
+      </p>
       {exercise.illustration && <Illustration illustration={exercise.illustration} compact />}
       {exercise.prompt && (
         <div className="flex flex-wrap items-center gap-3">
           <p lang="ja" className="font-jp text-2xl">
-            {exercise.prompt}
+            <JaText text={exercise.prompt} romaji={showRomaji && !exercise.promptRomaji && romajiAllowed(exercise)} />
           </p>
           {(exercise.audio || /[぀-ヿ]/u.test(exercise.prompt)) && <SpeakButton text={exercise.audio ?? exercise.prompt} />}
         </div>
@@ -61,7 +65,7 @@ export function ExercisePrompt({ exercise, showRomaji }: { exercise: Exercise; s
           {exercise.glossary.map((g) => (
             <div key={g.japanese} className="flex gap-1">
               <dt lang="ja" className="font-jp">
-                {g.japanese}
+                <JaText text={g.japanese} romaji={showRomaji && romajiAllowed(exercise)} />
               </dt>
               <dd>: {g.french}</dd>
             </div>
@@ -80,9 +84,12 @@ interface Props {
   tolerance: Tolerance;
   /** Submit on Enter in single-line inputs. */
   onSubmit?: () => void;
+  /** Learner preference: romaji under the Japanese words. */
+  showRomaji?: boolean;
 }
 
-export function ExerciseInput({ exercise: e, value, onChange, disabled, tolerance, onSubmit }: Props) {
+export function ExerciseInput({ exercise: e, value, onChange, disabled, tolerance, onSubmit, showRomaji = true }: Props) {
+  const r = showRomaji && romajiAllowed(e);
   const enter = (ev: React.KeyboardEvent) => {
     if (ev.key === "Enter" && !ev.nativeEvent.isComposing && onSubmit) {
       ev.preventDefault();
@@ -99,9 +106,9 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
             key={c}
             className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border p-2 ${value.value === c ? "border-accent bg-accent-soft" : "border-line"}`}
           >
-            <input type="radio" name={`choice-${e.id}`} checked={value.value === c} onChange={() => onChange({ type: "choice", value: c })} />
+            <input type="radio" name={`choice-${e.id}`} aria-label={c} checked={value.value === c} onChange={() => onChange({ type: "choice", value: c })} />
             <span lang={/[぀-ヿ]/u.test(c) ? "ja" : undefined} className={/[぀-ヿ]/u.test(c) ? "font-jp" : undefined}>
-              {c}
+              <JaText text={c} romaji={r} />
             </span>
           </label>
         ))}
@@ -133,7 +140,12 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
     return (
       <p lang="ja" className="font-jp text-lg leading-[3]">
         {pieces.map((piece, k) => {
-          if (k % 2 === 0) return <Fragment key={k}>{piece}</Fragment>;
+          if (k % 2 === 0)
+            return (
+              <Fragment key={k}>
+                <JaText text={piece} romaji={r} />
+              </Fragment>
+            );
           const i = Number(piece);
           const blank = e.blanks[i];
           return blank.choices ? (
@@ -195,7 +207,7 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
               aria-label={`Retirer ${t}`}
               onClick={() => onChange({ type: "order", tokens: value.tokens.filter((_, j) => j !== k) })}
             >
-              {t}
+              <JaText text={t} romaji={r} />
             </button>
           ))}
         </div>
@@ -209,7 +221,7 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
               disabled={disabled || used.has(b.i)}
               onClick={() => onChange({ type: "order", tokens: [...value.tokens, b.t] })}
             >
-              {b.t}
+              <JaText text={b.t} romaji={r} />
             </button>
           ))}
         </div>
@@ -227,7 +239,7 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
         {e.pairs.map((p) => (
           <li key={p.left} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] items-center gap-2">
             <span lang="ja" className="font-jp text-lg">
-              {p.left}
+              <JaText text={p.left} romaji={r} />
             </span>
             <select
               aria-label={`Associer ${p.left}`}
@@ -259,10 +271,14 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
       <ol className="flex flex-col gap-3">
         {e.lines.map((l, i) => (
           <li key={i} className="flex flex-col gap-1">
-            <span className="text-sm font-semibold">{l.speaker}</span>
+            <span className="text-sm font-semibold">
+              <JaText text={l.speaker} romaji={r} />
+            </span>
             {"accepted" in l ? (
               <label className="flex flex-col gap-1">
-                <span className="text-sm text-muted">{l.cue}</span>
+                <span className="text-sm text-muted">
+                  <JaText text={l.cue} romaji={r} />
+                </span>
                 <input
                   className="field"
                   lang="ja"
@@ -275,7 +291,7 @@ export function ExerciseInput({ exercise: e, value, onChange, disabled, toleranc
               </label>
             ) : (
               <span lang="ja" className="font-jp">
-                {l.japanese}
+                <JaText text={l.japanese} romaji={r} />
               </span>
             )}
           </li>

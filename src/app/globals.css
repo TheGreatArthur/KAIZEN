@@ -485,3 +485,19 @@ li:nth-child(3) > span > .drawing-float {
 li:nth-child(n + 4) > span > .drawing-float {
   animation-delay: 180ms;
 }
+
+/* Romaji written under each Japanese word (JaText). */
+.ja-ruby {
+  ruby-position: under;
+  -webkit-ruby-position: after;
+  ruby-align: center;
+}
+.ja-ruby rt {
+  font-family: var(--font-sans, system-ui), sans-serif;
+  font-size: max(0.55em, 0.62rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--muted);
+  padding-top: 0.12em;
+}

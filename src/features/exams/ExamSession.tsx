@@ -132,6 +132,7 @@ export function ExamSession({ exam, lessonId, lessonTitle, pool }: Props) {
           className="flex flex-col gap-4"
         >
           <ExerciseInput
+            showRomaji={progress?.preferences.showRomaji ?? true}
             key={q.id}
             exercise={q}
             value={answers[index]}
@@ -218,7 +219,7 @@ export function ExamSession({ exam, lessonId, lessonTitle, pool }: Props) {
                 Question {i + 1} · {a.selfValidated ? "acceptée par vous" : STATUS_LABEL[ev.status]}
               </p>
               <ExercisePrompt exercise={q} showRomaji={progress?.preferences.showRomaji ?? true} />
-              <Correction exercise={q} evaluation={ev} given={ev.summary || "(sans réponse)"} />
+              <Correction showRomaji={progress?.preferences.showRomaji ?? true} exercise={q} evaluation={ev} given={ev.summary || "(sans réponse)"} />
               {ev.status === "unrecognized" && (
                 <label className="flex min-h-11 items-center gap-2 text-sm">
                   <input type="checkbox" checked={a.selfValidated} onChange={(e) => toggle(q.id, e.target.checked)} />

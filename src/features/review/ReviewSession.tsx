@@ -107,6 +107,7 @@ function ExerciseReview({ exercise, onDone }: { exercise: Exercise; onDone: () =
       )}
       <ExercisePrompt exercise={exercise} showRomaji={progress?.preferences.showRomaji ?? true} />
       <ExerciseInput
+        showRomaji={progress?.preferences.showRomaji ?? true}
         exercise={exercise}
         value={answer}
         onChange={setAnswer}
@@ -114,7 +115,9 @@ function ExerciseReview({ exercise, onDone }: { exercise: Exercise; onDone: () =
         tolerance={progress?.preferences.handwritingTolerance ?? "normal"}
         onSubmit={validate}
       />
-      <div aria-live="polite">{ev && <Correction exercise={exercise} evaluation={ev} given={ev.summary} />}</div>
+      <div aria-live="polite">
+        {ev && <Correction showRomaji={progress?.preferences.showRomaji ?? true} exercise={exercise} evaluation={ev} given={ev.summary} />}
+      </div>
       <button type="submit" className="btn-primary self-start" disabled={!ev && !isAnswered(exercise, answer)}>
         {ev ? "Suivant" : "Valider"}
       </button>

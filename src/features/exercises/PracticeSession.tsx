@@ -83,6 +83,7 @@ export function PracticeSession({
           className="flex flex-col gap-4"
         >
           <ExerciseInput
+            showRomaji={progress?.preferences.showRomaji ?? true}
             key={exercise.id}
             exercise={exercise}
             value={answer}
@@ -91,7 +92,11 @@ export function PracticeSession({
             tolerance={progress?.preferences.handwritingTolerance ?? "normal"}
             onSubmit={validate}
           />
-          <div aria-live="polite">{evaluation && <Correction exercise={exercise} evaluation={evaluation} given={evaluation.summary} />}</div>
+          <div aria-live="polite">
+            {evaluation && (
+              <Correction showRomaji={progress?.preferences.showRomaji ?? true} exercise={exercise} evaluation={evaluation} given={evaluation.summary} />
+            )}
+          </div>
           <div className="flex flex-wrap gap-2">
             {!evaluation ? (
               <button type="submit" className="btn-primary" disabled={!isAnswered(exercise, answer)}>

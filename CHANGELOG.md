@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- Romaji under every Japanese word of the lessons and exercises, controlled by the Romaji switch (also on exercise and exam pages).
 - Redesign: glass surfaces, hinomaru red accent, coherent light/dark/system theme, SVG icons and animations, bottom tab bar with icons.
 - Drawn scenes replace the PDF crops: Fluent Emoji drawings (MIT), SVG clocks, calendars, coins and notes; drawings next to vocabulary.
 - Wider answer tolerance: short or full-sentence Japanese answers, repeated topic, and French times written 8h, 8 h 00, 20h or 08:00.

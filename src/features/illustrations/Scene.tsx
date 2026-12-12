@@ -3,6 +3,7 @@ import { AnalogClock } from "./AnalogClock";
 import { Calendar } from "./Calendar";
 import { Drawing } from "./Drawing";
 import { Money } from "./Money";
+import { JaText } from "@/components/JaText";
 
 function Tile({ item, size }: { item: SceneItem; size: number }) {
   return (
@@ -16,7 +17,7 @@ function Tile({ item, size }: { item: SceneItem; size: number }) {
       </span>
       {item.ja && (
         <span lang="ja" className="font-jp text-[0.95rem] leading-tight">
-          {item.ja}
+          <JaText text={item.ja} />
         </span>
       )}
       {item.fr && <span className="text-xs leading-tight text-muted">{item.fr}</span>}
@@ -31,7 +32,7 @@ function Bubble({ text, side }: { text: string; side: "left" | "right" }) {
       lang="ja"
       className={`relative max-w-[11rem] rounded-2xl bg-card px-3 py-2 font-jp text-sm leading-snug shadow-sm ring-1 ring-line ${side === "left" ? "rounded-bl-md" : "rounded-br-md"}`}
     >
-      {text}
+      <JaText text={text} />
     </span>
   );
 }
@@ -66,7 +67,7 @@ export function Scene({ scene }: { scene: SceneData }) {
               <Drawing name={p.drawing} size={76} className={p.side === "right" ? "-scale-x-100" : ""} />
               {p.name && (
                 <span lang="ja" className="font-jp text-xs text-muted">
-                  {p.name}
+                  <JaText text={p.name} />
                 </span>
               )}
             </div>

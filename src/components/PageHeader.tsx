@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/icons";
+import { JaText } from "@/components/JaText";
 
 export function PageHeader({
   title,
@@ -28,10 +29,14 @@ export function PageHeader({
       <h1 className="text-[2rem] leading-tight font-bold sm:text-[2.6rem]">{title}</h1>
       {japanese && (
         <p lang="ja" className="mt-1 font-jp text-xl text-muted sm:text-2xl">
-          {japanese}
+          <JaText text={japanese} />
         </p>
       )}
-      {subtitle && <p className="mt-3 max-w-2xl text-[1.05rem] text-muted">{subtitle}</p>}
+      {subtitle && (
+        <p className="mt-3 max-w-2xl text-[1.05rem] text-muted">
+          <JaText text={subtitle} />
+        </p>
+      )}
     </header>
   );
 }

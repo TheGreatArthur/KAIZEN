@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
+import { RomajiScope, RomajiToggle } from "@/features/lessons/RomajiScope";
 import { getModule } from "@/content";
 import { ExamSession } from "@/features/exams/ExamSession";
 import { availableLessonParams, moduleFrom } from "../lesson-params";
@@ -19,7 +20,12 @@ export default async function ExamPage({ params }: PageProps<"/cours/[lessonId]/
   return (
     <>
       <PageHeader title={`Micro-examen : ${lesson.title}`} back={{ href: `/cours/${lesson.id}`, label: `← ${lesson.title}` }} />
-      <ExamSession exam={exam} lessonId={lesson.id} lessonTitle={lesson.title} pool={pool} />
+      <RomajiScope>
+        <div className="-mt-4 mb-4 flex justify-end">
+          <RomajiToggle />
+        </div>
+        <ExamSession exam={exam} lessonId={lesson.id} lessonTitle={lesson.title} pool={pool} />
+      </RomajiScope>
     </>
   );
 }

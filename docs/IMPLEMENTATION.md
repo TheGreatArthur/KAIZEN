@@ -10,6 +10,7 @@ Status of the rebuild described in `docs/SPECIFICATIONS.md`. Updated with each c
 | Lesson page | Title, objectives, explanations, grammar, examples, dialogues, tables, vocabulary with drawings, drawn scenes (tiles, calendars, money, conversations), dialogues as chat bubbles, romaji switch, « S'entraîner », « Micro-examen », previous/next, free navigation | `src/app/cours/[lessonId]/page.tsx` |
 | Exercises | 336 exercises adapted from the PDF, 56 supplementary ones (new contexts, exam-only applications), 315 generated vocabulary MCQs. Types: MCQ, text, fill-in, reordering, matching, dialogue, handwriting | `src/content`, `src/features/exercises` |
 | Corrections | After each practice answer: animated verdict, expected answer, accepted variants, explanation, rule, hints | `Correction.tsx` |
+| Romaji under Japanese | Every kana word of the lessons and exercises gets its romaji underneath (ruby), computed by `segmentJapanese` (particles は/へ read wa/e, long vowels with a circumflex). Hidden by the Romaji switch; not shown where the reading is the answer (romaji answers, spelling of a word given in [romaji], kana ↔ reading matching, tracing); not added where the content already spells the reading | `src/lib/japanese/romaji.ts`, `src/components/JaText.tsx`, `src/features/exercises/romaji.ts` |
 | Answer tolerance | Japanese answers also accept the short answer, the full sentence repeating the topic (あなた → わたし), the time core of a ます answer to a time question, with or without です; French time answers accept 8h, 8 h 00, 20h, 08:00, « il est 8 heures » | `src/lib/corrections/tolerance.ts` |
 | Design | Glass surfaces, hinomaru red accent, light/dark/system theme applied before first paint, SVG icons and animations (ensō logo, sun and waves, progress rings, verdict marks), reduced-motion support | `src/app/globals.css`, `src/lib/theme`, `src/components` |
 | Illustrations | The PDF crops are replaced by scenes built from Fluent Emoji drawings (197 SVG files under `public/drawings`, MIT) plus SVG clocks, calendars and money. Crops stay in `public/illustrations` as fallback (`src` field) | `src/features/illustrations`, `src/content/drawings.json` |
@@ -41,6 +42,7 @@ Status of the rebuild described in `docs/SPECIFICATIONS.md`. Updated with each c
 - The stroke matcher is rule-based and approximate; its thresholds are empirical.
 - Audio depends on the voices installed on the device (often none on Linux/Android Chrome without a Japanese pack).
 - E2E tests run in Chromium (desktop and a 375 px touch profile). Safari iOS was not tested on a real device; WebKit is not installed in this environment.
+- Automatic romaji reads a final は/へ as a particle and cannot read kanji; a word ending in は that is not a particle (はは) would be shown as « wa ».
 - Some drawings are approximations of the scanned scene (e.g. a child for « un petit homme », a person lifting for « une boîte lourde »).
 - A few catalogue entries in `drawings.json` are unused; they cost a few kilobytes and are left for future scenes.
 - Progress is per browser; there is no account or synchronization.
